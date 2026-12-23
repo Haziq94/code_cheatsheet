@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code cheatsheet</title>
+<meta name="description" content="Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js and React. Edit the names in a snippet, then copy it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234F5B93'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+
+<aside id="rail">
+  <p class="brand">Code cheatsheet</p>
+  <h1 id="title"></h1>
+  <p id="meta"></p>
+  <nav id="toc" aria-label="On this sheet"></nav>
+  <select id="jump" aria-label="Jump to"></select>
+</aside>
+
+<header id="top">
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13ZM15.5 15.5 20 20"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Search all snippets" aria-describedby="keys" placeholder="Search all snippets">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button type="button" id="padToggle" aria-controls="pad">Scratchpad</button>
+  </div>
+  <nav id="tabs" aria-label="Sheets"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<aside id="pad" aria-label="Scratchpad">
+  <div class="padbar">
+    <select id="padLang" aria-label="Scratchpad language"></select>
+    <button type="button" id="padCopy">Copy</button>
+    <button type="button" id="padSave">Download</button>
+    <button type="button" id="padClear">Clear</button>
+    <button type="button" id="padClose" class="icon" aria-label="Close scratchpad" title="Close scratchpad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="editor">
+    <div class="sheet">
+      <pre aria-hidden="true"><code id="padView"></code></pre>
+      <textarea id="padText" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+                aria-label="Scratchpad code. Press Escape, then Tab, to leave."></textarea>
+    </div>
+  </div>
+  <div class="preview" hidden>
+    <p id="previewNote"></p>
+    <iframe id="preview" title="Preview" sandbox="allow-scripts"></iframe>
+  </div>
+</aside>
+
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

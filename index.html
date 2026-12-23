@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code cheatsheet</title>
+<meta name="description" content="Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js and React. Edit the names in a snippet, then copy it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234F5B93'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --lang: #4f5b93;        /* set per sheet by app.js */
+  --on-lang: #ffffff;
+  --bg: light-dark(#ffffff, #17181a);
+  --code: light-dark(#f5f5f3, #212326);
+  --line: light-dark(#dcdcd8, #3a3c40);
+  --ink: light-dark(#1c1c1e, #ececea);
+  --soft: light-dark(#5c5c60, #a9a9ad);
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --c: light-dark(#6a6a6e, #9b9ba0);
+  --s: light-dark(#17693a, #a3d391);
+  --k: light-dark(#a8174f, #ff93b5);
+  --n: light-dark(#8a4b00, #f2b872);
+  --f: light-dark(#1b4fb5, #92bbff);
+  --t: light-dark(#6338ac, #cdb0ff);
+  --a: light-dark(#0b6270, #7fd3df);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template: "rail top top" auto "rail main pad" minmax(0, 1fr) / 15rem minmax(0, 1fr) auto;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  overflow: hidden;
+}
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--ink); }
+svg { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+kbd { padding: 0.05rem 0.4rem; border: 1px solid var(--line); border-radius: 0.25rem; font: 0.8125rem var(--mono); }
+
+/* Rail: the colour of the open sheet */
+
+#rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 0 1rem;
+  background: var(--lang);
+  color: var(--on-lang);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--on-lang) 45%, transparent) transparent;
+}
+#rail > * { margin: 0; padding-inline: 1.25rem; }
+.brand { font-size: 0.9375rem; }
+#title { margin-top: 1.4rem; font-size: 2.6rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+#meta { margin-top: 0.35rem; font-size: 0.875rem; }
+#rail #toc { margin-top: 1.25rem; padding-inline: 0.5rem; }
+#toc a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+  color: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+#toc a:hover { background: color-mix(in srgb, var(--on-lang) 14%, transparent); }
+#toc a[aria-current] { background: var(--on-lang); color: var(--lang); font-weight: 600; }
+.dark-ink #toc a[aria-current] { color: #fff; }
+#rail :focus-visible { outline-color: var(--on-lang); }
+#rail #jump { display: none; }
+
+/* Top bar */
+
+#top { grid-area: top; border-bottom: 1px solid var(--line); }
+.bar { display: flex; gap: 0.75rem; padding: 0.9rem 1.5rem 0.6rem; }
+.search { position: relative; flex: 1; max-width: 44rem; }
+.search svg { position: absolute; left: 0.8rem; top: 50%; translate: 0 -50%; pointer-events: none; }
+.search kbd { position: absolute; right: 0.8rem; top: 50%; translate: 0 -50%; color: var(--soft); pointer-events: none; }
+.search input:focus ~ kbd, .search input:not(:placeholder-shown) ~ kbd { display: none; }
+#q {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.8rem 0 2.6rem;
+  border: 1px solid var(--soft);
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+#q:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+#padToggle { min-height: 2.75rem; margin-left: auto; font-weight: 600; }
+#padToggle[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+#tabs { display: flex; gap: 0.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+#tabs a {
+  flex: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+#tabs a:hover { background: var(--code); }
+#tabs a[aria-current] { background: var(--lang); color: var(--on-lang); font-weight: 600; }
+#tabs a:focus-visible { outline-offset: -2px; }
+#tabs .gap { flex: none; width: 1px; margin: 0.6rem 0.5rem; background: var(--line); }
+
+/* Snippets */
+
+/* Always "scroll": if this bar comes and goes, Chrome leaves stray scrollbars on the code. */
+#main { grid-area: main; padding: 1.25rem 1.5rem 4rem; overflow-y: scroll; outline: 0; }
+.tip { margin: 0 0 1.25rem; color: var(--soft); font-size: 0.9375rem; max-width: 70ch; }
+.group > h2 { margin: 0 0 0.9rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+.group + .group { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.cards { columns: 29rem; column-gap: 2rem; }
+
+.card { break-inside: avoid; padding-bottom: 1.6rem; }
+.card header { display: flex; align-items: center; gap: 0.25rem; min-height: 2.25rem; }
+.card h3 { flex: 1; margin: 0; font-size: 1.0625rem; line-height: 1.3; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.chip {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--chip);
+  color: var(--on-chip);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.card button { min-height: 2rem; border-color: transparent; background: none; color: var(--soft); }
+.card button:hover { background: var(--code); color: var(--ink); }
+.card .copy { padding: 0 0.6rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+.icon { display: inline-grid; place-items: center; width: 2.25rem; padding: 0; }
+.card .icon { width: 2rem; }
+.pin[aria-pressed="true"] { color: var(--ink); }
+.pin[aria-pressed="true"] svg { fill: currentColor; }
+.note { margin: 0.1rem 0 0.4rem; color: var(--soft); font-size: 0.9375rem; max-width: 62ch; }
+.note code { font: 0.875em var(--mono); font-variant-ligatures: none; color: var(--ink); }
+.also { display: inline-block; margin-top: 0.4rem; color: var(--soft); font-size: 0.875rem; }
+.also:hover { color: var(--ink); }
+
+pre { margin: 0; font: 0.8438rem/1.6 var(--mono); tab-size: 4; font-variant-ligatures: none; }
+.card pre { margin-top: 0.3rem; padding: 0.75rem 0.9rem; border-radius: 0.5rem; background: var(--code); overflow-x: auto; scrollbar-width: thin; }
+.card.sel pre { outline: 2px solid var(--ink); }
+.card.flash pre { outline: 2px solid var(--ink); }
+
+pre i { font-style: normal; }
+.c { color: var(--c); } .s { color: var(--s); } .k { color: var(--k); } .n { color: var(--n); }
+.f { color: var(--f); } .t { color: var(--t); } .a { color: var(--a); }
+
+/* A name the reader can change */
+.var {
+  padding: 0.05em 0.15em;
+  margin: 0 -0.1em;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, var(--chip) 24%, transparent);
+  box-shadow: inset 0 -1.5px color-mix(in srgb, var(--chip) 75%, var(--ink));
+  color: var(--ink);
+  cursor: text;
+  white-space: pre;
+}
+.var:hover { background: color-mix(in srgb, var(--chip) 40%, transparent); }
+.var:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.tip .var { cursor: inherit; }
+
+.empty { max-width: 34rem; padding-top: 2rem; }
+.empty h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+.empty p { margin: 0; color: var(--soft); }
+
+/* Scratchpad */
+
+#pad { grid-area: pad; display: none; flex-direction: column; width: 25rem; border-left: 1px solid var(--line); background: var(--bg); }
+.pad-open #pad { display: flex; }
+.padbar { display: flex; gap: 0.4rem; padding: 0.6rem 0.75rem; }
+.padbar button, .padbar select { padding: 0 0.55rem; font-size: 0.9375rem; }
+.padbar select { flex: 1; }
+.padbar .icon { flex: none; padding: 0; }
+.editor { flex: 1; overflow: auto; background: var(--code); }
+.sheet { display: grid; width: max-content; min-width: 100%; min-height: 100%; }
+.sheet > * { grid-area: 1 / 1; padding: 0.9rem 1rem 3rem; font: 0.8438rem/1.6 var(--mono); tab-size: 4; font-variant-ligatures: none; }
+.sheet code { font: inherit; }
+#padText {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: transparent;
+  caret-color: var(--ink);
+  white-space: pre;
+  overflow: hidden;
+}
+#padText::placeholder { color: var(--soft); white-space: pre-wrap; font-family: var(--sans); font-size: 0.9375rem; }
+#padText::selection { background: light-dark(#b9d2ff, #35507f); color: transparent; }
+.editor:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.preview { flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.preview p { margin: 0; padding: 0.5rem 1rem; color: var(--soft); font-size: 0.875rem; }
+.preview iframe { flex: 1; width: 100%; border: 0; background: #fff; color-scheme: light; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  translate: -50% 0;
+}
+#toast:empty { visibility: hidden; }
+#toast button { min-height: 1.75rem; border-color: currentColor; background: none; }
+
+/* Narrow screens */
+
+@media (max-width: 60rem) {
+  body { grid-template: "rail" auto "top" auto "main" minmax(0, 1fr) / minmax(0, 1fr); }
+  #rail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0.6rem 1rem 0.7rem;
+  }
+  #rail > * { padding: 0; }
+  .brand { grid-column: 1; font-size: 0.8125rem; line-height: 1.3; }
+  #title { grid-column: 1; margin: 0; font-size: 1.6rem; }
+  #meta, #toc { display: none; }
+  #rail #jump {
+    display: block;
+    grid-area: 1 / 2 / span 2;
+    justify-self: end;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-color: transparent;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .bar { padding: 0.6rem 1rem 0.4rem; }
+  #tabs { padding: 0 0.75rem; }
+  #tabs a { padding-block: 0.6rem; }
+  #main { padding: 1rem 1rem 4rem; }
+  #pad { position: fixed; inset: 0; z-index: 4; width: auto; border: 0; }
+}
+@media (max-width: 30rem) {
+  .cards { columns: auto; }
+}
+@media (pointer: coarse) {
+  button, select, .card button { min-height: 2.75rem; }
+  .icon, .card .icon { width: 2.75rem; }
+  .search kbd, .tip:has(kbd) { display: none; }
+}
+
+@media print {
+  html, body { height: auto; }
+  body { display: block; overflow: visible; }
+  #rail { padding: 0 0 1rem; background: none; color: #000; }
+  .brand, #toc, #rail #jump, #top, #pad, #toast, .tip, .card button, .also { display: none !important; }
+  #main { padding: 0; overflow: visible; }
+  .cards { columns: 2; column-gap: 1.5rem; }
+  .card pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.7rem; }
+  .var { background: none; box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+
+<aside id="rail">
+  <p class="brand">Code cheatsheet</p>
+  <h1 id="title"></h1>
+  <p id="meta"></p>
+  <nav id="toc" aria-label="On this sheet"></nav>
+  <select id="jump" aria-label="Jump to"></select>
+</aside>
+
+<header id="top">
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13ZM15.5 15.5 20 20"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Search all snippets" aria-describedby="keys" placeholder="Search all snippets">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button type="button" id="padToggle" aria-controls="pad">Scratchpad</button>
+  </div>
+  <nav id="tabs" aria-label="Sheets"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<aside id="pad" aria-label="Scratchpad">
+  <div class="padbar">
+    <select id="padLang" aria-label="Scratchpad language"></select>
+    <button type="button" id="padCopy">Copy</button>
+    <button type="button" id="padSave">Download</button>
+    <button type="button" id="padClear">Clear</button>
+    <button type="button" id="padClose" class="icon" aria-label="Close scratchpad" title="Close scratchpad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="editor">
+    <div class="sheet">
+      <pre aria-hidden="true"><code id="padView"></code></pre>
+      <textarea id="padText" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+                aria-label="Scratchpad code. Press Escape, then Tab, to leave."></textarea>
+    </div>
+  </div>
+  <div class="preview" hidden>
+    <p id="previewNote"></p>
+    <iframe id="preview" title="Preview" sandbox="allow-scripts"></iframe>
+  </div>
+</aside>
+
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="data">{"sheets":[{"entries":[{"id":"php/start-a-php-file","title":"Start a PHP file","section":"Basics","sheet":"php","note":"Put `declare(strict_types=1)` first so wrong types raise errors instead of being converted.","tags":"hello world echo output tag","task":"print","lang":"php","code":"\u003c?php\n\ndeclare(strict_types=1);\n\necho \"Hello, «World»!\\n\";"},{"id":"php/variables-and-types","title":"Variables and types","section":"Basics","sheet":"php","note":"","tags":"string int float bool null assign cast","task":"variables","lang":"php","code":"$«name» = \"Ada\";\n$age = 36;\n$price = 9.99;\n$active = true;\n$nothing = null;\n\n$number = (int) \"42\";   // convert a string\n$text = (string) 42;"},{"id":"php/constants","title":"Constants","section":"Basics","sheet":"php","note":"","tags":"const define immutable","lang":"php","code":"const «MAX_ITEMS» = 50;\n\nclass Config\n{\n    public const string VERSION = \"1.0\";\n}\n\necho «MAX_ITEMS»;\necho Config::VERSION;"},{"id":"php/inspect-a-value","title":"Inspect a value","section":"Basics","sheet":"php","note":"","tags":"debug dump var_dump print_r type isset empty","lang":"php","code":"var_dump($«value»);         // type and content\nprint_r($«value»);          // readable arrays\necho get_debug_type($«value»);\n\nisset($«value»);   // exists and is not null\nempty($«value»);   // missing, null, 0, \"\", \"0\", [], false"},{"id":"php/handle-null","title":"Handle null","section":"Basics","sheet":"php","note":"","tags":"coalesce nullsafe default operator ?? ?->","lang":"php","code":"$name = $_GET[\"«name»\"] ?? \"Guest\";\n\n$options[\"limit\"] ??= 20;   // set only if missing\n\n$city = $user?->address?->city;"},{"id":"php/compare-values","title":"Compare values","section":"Basics","sheet":"php","note":"Use `===`. The loose `==` converts types before comparing.","tags":"equal strict identical spaceship operator","lang":"php","code":"\"1\" == 1;    // true\n\"1\" === 1;   // false\n\n$a \u003c=> $b;   // -1, 0 or 1, handy for sorting"},{"id":"php/put-values-in-a-string","title":"Put values in a string","section":"Strings","sheet":"php","note":"","tags":"interpolate format sprintf concat template","task":"string-format","lang":"php","code":"$«name» = \"Ada\";\n$user = [\"age\" => 36];\n\necho \"Hi $«name», you are {$user['age']}\";\necho 'Hi ' . $«name»;\necho sprintf(\"%05.2f\", 3.14159);        // 03.14\necho number_format(1234567.891, 2);     // 1,234,567.89"},{"id":"php/split-and-join","title":"Split and join","section":"Strings","sheet":"php","note":"","tags":"explode implode array csv","task":"split-join","lang":"php","code":"$parts = explode(\"«,»\", \"red,green,blue\");\n$line = implode(\" | \", $parts);\n\n$chars = mb_str_split(\"héllo\");"},{"id":"php/find-and-replace-text","title":"Find and replace text","section":"Strings","sheet":"php","note":"","tags":"search contains substring str_replace starts ends","lang":"php","code":"str_contains($text, \"«needle»\");\nstr_starts_with($text, \"http\");\nstr_ends_with($file, \".php\");\n\n$pos = strpos($text, \"«needle»\");   // false if absent\n$new = str_replace(\"old\", \"new\", $text);\n$part = substr($text, 0, 10);"},{"id":"php/trim-case-and-length","title":"Trim, case and length","section":"Strings","sheet":"php","note":"The `mb_` versions count characters correctly in non-English text.","tags":"uppercase lowercase capitalize strlen pad","lang":"php","code":"trim(\"  hi  \");              // \"hi\"\nmb_strtoupper(\"héllo\");      // \"HÉLLO\"\nucfirst(\"hello\");            // \"Hello\"\nmb_strlen(\"héllo\");          // 5\nstr_pad(\"7\", 3, \"0\", STR_PAD_LEFT);   // \"007\""},{"id":"php/match-a-pattern","title":"Match a pattern","section":"Strings","sheet":"php","note":"","tags":"regex regexp preg_match preg_replace","task":"regex","lang":"php","code":"if (preg_match('/(\\d{4})-(\\d{2})/', $text, $m)) {\n    [$all, $year, $month] = $m;\n}\n\npreg_match_all('/#\\w+/', $text, $found);\n$clean = preg_replace('/\\s+/', ' ', $text);"},{"id":"php/write-a-multi-line-string","title":"Write a multi-line string","section":"Strings","sheet":"php","note":"","tags":"heredoc nowdoc text block","lang":"php","code":"$html = \u003c\u003c\u003cHTML\n    \u003ch1>{$title}\u003c/h1>\n    \u003cp>Variables work here.\u003c/p>\n    HTML;\n\n$raw = \u003c\u003c\u003c'TEXT'\n    $nothing is replaced here.\n    TEXT;"},{"id":"php/add-and-remove-items","title":"Add and remove items","section":"Arrays","sheet":"php","note":"","tags":"list push pop shift append unset","task":"list","lang":"php","code":"$«items» = [\"a\", \"b\"];\n$«items»[] = \"c\";                  // add to the end\narray_unshift($«items», \"z\");      // add to the start\n\n$last = array_pop($«items»);\n$first = array_shift($«items»);\n$total = count($«items»);"},{"id":"php/use-keys-and-values","title":"Use keys and values","section":"Arrays","sheet":"php","note":"","tags":"associative map dictionary hash key","task":"dictionary","lang":"php","code":"$«user» = [\"name\" => \"Ada\", \"age\" => 36];\n$«user»[\"email\"] = \"ada@example.com\";\nunset($«user»[\"age\"]);\n\nif (array_key_exists(\"name\", $«user»)) {\n    echo $«user»[\"name\"];\n}\n\n$keys = array_keys($«user»);\n$values = array_values($«user»);"},{"id":"php/map-filter-and-reduce","title":"Map, filter and reduce","section":"Arrays","sheet":"php","note":"","tags":"transform array_map array_filter sum functional","task":"map-filter","lang":"php","code":"$«prices» = [5, 12, 30];\n\n$doubled = array_map(fn($p) => $p * 2, $«prices»);\n$cheap = array_filter($«prices», fn($p) => $p \u003c 20);\n$cheap = array_values($cheap);   // renumber the keys\n$total = array_reduce($«prices», fn($sum, $p) => $sum + $p, 0);"},{"id":"php/sort","title":"Sort","section":"Arrays","sheet":"php","note":"These change the array in place.","tags":"order usort ksort asort rsort descending","task":"sort","lang":"php","code":"sort($numbers);      // low to high\nrsort($numbers);     // high to low\nksort($map);         // by key\nasort($map);         // by value, keeps keys\n\nusort($«users», fn($a, $b) => $a[\"«age»\"] \u003c=> $b[\"«age»\"]);"},{"id":"php/search-in-an-array","title":"Search in an array","section":"Arrays","sheet":"php","note":"","tags":"find in_array contains exists column","lang":"php","code":"in_array(\"«red»\", $colors, true);          // true or false\n$key = array_search(\"«red»\", $colors, true);\n\n$emails = array_column($users, \"email\");\n$byId = array_column($users, null, \"id\");\n\n$unique = array_unique($colors);"},{"id":"php/merge-slice-and-unpack","title":"Merge, slice and unpack","section":"Arrays","sheet":"php","note":"","tags":"spread combine destructure concat","lang":"php","code":"$all = [...$first, ...$second];\n$page = array_slice($all, 0, 10);\n\n[$x, $y] = [10, 20];\n[\"name\" => $name, \"age\" => $age] = $user;"},{"id":"php/if-and-else","title":"If and else","section":"Control flow","sheet":"php","note":"","tags":"condition ternary branch elseif","task":"if","lang":"php","code":"if ($«age» >= 18) {\n    echo \"Adult\";\n} elseif ($«age» >= 13) {\n    echo \"Teen\";\n} else {\n    echo \"Child\";\n}\n\n$label = $«age» >= 18 ? \"Adult\" : \"Minor\";"},{"id":"php/match-a-value","title":"Match a value","section":"Control flow","sheet":"php","note":"`match` compares strictly and throws if nothing fits, so add a `default`.","tags":"switch case pattern","task":"match","lang":"php","code":"$message = match ($«status») {\n    200, 201 => \"OK\",\n    404 => \"Not found\",\n    default => \"Unknown\",\n};\n\n$size = match (true) {\n    $n \u003c 10 => \"small\",\n    $n \u003c 100 => \"medium\",\n    default => \"large\",\n};"},{"id":"php/loop-over-items","title":"Loop over items","section":"Control flow","sheet":"php","note":"","tags":"foreach for while iterate each","task":"loop","lang":"php","code":"foreach ($«items» as $item) {\n    echo $item;\n}\n\nforeach ($«items» as $key => $value) {\n    echo \"$key: $value\\n\";\n}\n\nfor ($i = 0; $i \u003c 10; $i++) {\n    if ($i === 3) continue;\n    if ($i === 8) break;\n}"},{"id":"php/write-a-function","title":"Write a function","section":"Functions","sheet":"php","note":"","tags":"def return typed parameters union nullable","task":"function","lang":"php","code":"function «greet»(string $name, ?string $title = null): string\n{\n    return $title ? \"$title $name\" : $name;\n}\n\necho «greet»(\"Ada\");\necho «greet»(name: \"Ada\", title: \"Dr\");   // named arguments"},{"id":"php/arrow-functions-and-closures","title":"Arrow functions and closures","section":"Functions","sheet":"php","note":"Arrow functions see outer variables. Closures need `use`.","tags":"lambda anonymous callback callable","lang":"php","code":"$tax = 0.06;\n\n$withTax = fn(float $n) => $n * (1 + $tax);\n\n$log = function (string $msg) use ($tax): void {\n    echo \"$msg at $tax\";\n};\n\n$upper = array_map(strtoupper(...), [\"a\", \"b\"]);"},{"id":"php/accept-any-number-of-arguments","title":"Accept any number of arguments","section":"Functions","sheet":"php","note":"","tags":"variadic rest spread params","lang":"php","code":"function «total»(int ...$numbers): int\n{\n    return array_sum($numbers);\n}\n\n«total»(1, 2, 3);\n«total»(...[4, 5, 6]);"},{"id":"php/generate-values-one-at-a-time","title":"Generate values one at a time","section":"Functions","sheet":"php","note":"Keeps memory low for large files or ranges.","tags":"yield generator lazy iterator stream","lang":"php","code":"function «readLines»(string $path): Generator\n{\n    $file = fopen($path, \"r\");\n    while (($line = fgets($file)) !== false) {\n        yield rtrim($line);\n    }\n    fclose($file);\n}\n\nforeach («readLines»(\"big.log\") as $line) {\n    echo $line;\n}"},{"id":"php/write-a-class","title":"Write a class","section":"Classes","sheet":"php","note":"Constructor promotion declares and assigns the properties in one place.","tags":"object oop constructor property method new","task":"class","lang":"php","code":"class «User»\n{\n    public function __construct(\n        public readonly string $name,\n        private int $age = 0,\n    ) {}\n\n    public function isAdult(): bool\n    {\n        return $this->age >= 18;\n    }\n}\n\n$user = new «User»(\"Ada\", 36);\necho $user->name;"},{"id":"php/interfaces-and-inheritance","title":"Interfaces and inheritance","section":"Classes","sheet":"php","note":"","tags":"extends implements abstract polymorphism","lang":"php","code":"interface «Notifier»\n{\n    public function send(string $message): void;\n}\n\nabstract class BaseNotifier implements «Notifier»\n{\n    public function __construct(protected string $to) {}\n}\n\nfinal class EmailNotifier extends BaseNotifier\n{\n    public function send(string $message): void\n    {\n        mail($this->to, \"Notice\", $message);\n    }\n}"},{"id":"php/enums","title":"Enums","section":"Classes","sheet":"php","note":"","tags":"enumeration cases backed constant","lang":"php","code":"enum «Status»: string\n{\n    case Draft = \"draft\";\n    case Live = \"live\";\n\n    public function label(): string\n    {\n        return ucfirst($this->value);\n    }\n}\n\n$status = «Status»::from(\"live\");        // throws if unknown\n$maybe = «Status»::tryFrom(\"nope\");      // null if unknown\necho $status->label();"},{"id":"php/share-code-with-a-trait","title":"Share code with a trait","section":"Classes","sheet":"php","note":"","tags":"mixin reuse use","lang":"php","code":"trait «HasTimestamps»\n{\n    public ?DateTimeImmutable $updatedAt = null;\n\n    public function touch(): void\n    {\n        $this->updatedAt = new DateTimeImmutable();\n    }\n}\n\nclass Post\n{\n    use «HasTimestamps»;\n}"},{"id":"php/namespaces-and-imports","title":"Namespaces and imports","section":"Classes","sheet":"php","note":"","tags":"use autoload psr-4 import module","lang":"php","code":"\u003c?php\n\nnamespace App\\«Services»;\n\nuse App\\Models\\User;\nuse InvalidArgumentException;\n\nclass Mailer\n{\n}"},{"id":"php/catch-an-error","title":"Catch an error","section":"Errors","sheet":"php","note":"","tags":"exception try finally throwable","task":"errors","lang":"php","code":"try {\n    $result = «riskyWork»();\n} catch (InvalidArgumentException | TypeError $e) {\n    echo \"Bad input: \" . $e->getMessage();\n} catch (Throwable $e) {\n    error_log((string) $e);\n    throw $e;\n} finally {\n    echo \"Always runs\";\n}"},{"id":"php/throw-your-own-exception","title":"Throw your own exception","section":"Errors","sheet":"php","note":"","tags":"custom raise error","lang":"php","code":"class «OutOfStock» extends RuntimeException {}\n\nfunction reserve(int $left): void\n{\n    if ($left \u003c 1) {\n        throw new «OutOfStock»(\"Nothing left to reserve\");\n    }\n}"},{"id":"php/read-a-file","title":"Read a file","section":"Files and data","sheet":"php","note":"","tags":"open load contents lines","task":"read-file","lang":"php","code":"$text = file_get_contents(\"«notes.txt»\");\n\n$lines = file(\n    \"«notes.txt»\",\n    FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES,\n);\n\nif (!is_file(\"«notes.txt»\")) {\n    echo \"Missing\";\n}"},{"id":"php/write-a-file","title":"Write a file","section":"Files and data","sheet":"php","note":"","tags":"save append create put","task":"write-file","lang":"php","code":"file_put_contents(\"«notes.txt»\", \"Hello\\n\");\n\nfile_put_contents(\n    \"«notes.txt»\",\n    \"One more line\\n\",\n    FILE_APPEND | LOCK_EX,\n);"},{"id":"php/read-and-write-json","title":"Read and write JSON","section":"Files and data","sheet":"php","note":"","tags":"json_encode json_decode parse stringify","task":"json","lang":"php","code":"$data = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\necho $data[\"«name»\"];\n\n$json = json_encode(\n    $data,\n    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,\n);"},{"id":"php/read-a-csv-file","title":"Read a CSV file","section":"Files and data","sheet":"php","note":"","tags":"fgetcsv spreadsheet rows import","lang":"php","code":"$file = fopen(\"«data.csv»\", \"r\");\n$header = fgetcsv($file, escape: \"\");\n\nwhile (($row = fgetcsv($file, escape: \"\")) !== false) {\n    $record = array_combine($header, $row);\n    echo $record[\"name\"];\n}\nfclose($file);"},{"id":"php/work-with-dates","title":"Work with dates","section":"Files and data","sheet":"php","note":"","tags":"time datetime format timezone add diff now","task":"dates","lang":"php","code":"$now = new DateTimeImmutable(\"now\", new DateTimeZone(\"«UTC»\"));\n\necho $now->format(\"Y-m-d H:i\");\n$later = $now->modify(\"+7 days\");\n\n$start = new DateTimeImmutable(\"2026-01-01\");\necho $start->diff($now)->days;"},{"id":"php/call-an-api","title":"Call an API","section":"Files and data","sheet":"php","note":"","tags":"http request get post curl fetch rest","task":"http-get","lang":"php","code":"$ch = curl_init(\"«https://api.example.com/users»\");\ncurl_setopt_array($ch, [\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_TIMEOUT => 10,\n    CURLOPT_HTTPHEADER => [\"Accept: application/json\"],\n]);\n\n$body = curl_exec($ch);\nif ($body === false) {\n    throw new RuntimeException(curl_error($ch));\n}\n$status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);\n$users = json_decode($body, true);"},{"id":"php/read-an-environment-variable","title":"Read an environment variable","section":"Files and data","sheet":"php","note":"","tags":"getenv config secret dotenv","task":"env","lang":"php","code":"$key = getenv(\"«API_KEY»\");\n\nif ($key === false) {\n    throw new RuntimeException(\"«API_KEY» is not set\");\n}"},{"id":"php/handle-a-form","title":"Handle a form","section":"Web","sheet":"php","note":"Check the method, validate every field, then use the values.","tags":"post submit filter_input validate request","task":"form","lang":"php","code":"if ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $email = filter_input(\n        INPUT_POST, \"«email»\", FILTER_VALIDATE_EMAIL,\n    );\n    $name = trim($_POST[\"name\"] ?? \"\");\n\n    $errors = [];\n    if (!$email) $errors[\"«email»\"] = \"Enter a valid email\";\n    if ($name === \"\") $errors[\"name\"] = \"Enter your name\";\n}"},{"id":"php/escape-output-in-a-page","title":"Escape output in a page","section":"Web","sheet":"php","note":"Escape anything a user typed. This stops cross-site scripting (XSS).","tags":"htmlspecialchars xss security template","task":"escape-html","lang":"php","code":"\u003c?php foreach ($«comments» as $c): ?>\n  \u003cp>\u003c?= htmlspecialchars($c[\"text\"]) ?>\u003c/p>\n\u003c?php endforeach; ?>"},{"id":"php/sessions","title":"Sessions","section":"Web","sheet":"php","note":"","tags":"login state user cookie session_start","lang":"php","code":"session_start();\n\n$_SESSION[\"«user_id»\"] = 42;\nsession_regenerate_id(true);   // do this right after login\n\n$id = $_SESSION[\"«user_id»\"] ?? null;\n\n$_SESSION = [];\nsession_destroy();             // log out"},{"id":"php/hash-and-check-a-password","title":"Hash and check a password","section":"Web","sheet":"php","note":"","tags":"password_hash password_verify login security bcrypt","task":"password","lang":"php","code":"$hash = password_hash($password, PASSWORD_DEFAULT);\n\nif (password_verify($password, $hash)) {\n    echo \"Welcome\";\n}"},{"id":"php/send-json-or-redirect","title":"Send JSON or redirect","section":"Web","sheet":"php","note":"Send headers before any other output.","tags":"response header api location status","lang":"php","code":"http_response_code(201);\nheader(\"Content-Type: application/json\");\necho json_encode([\"ok\" => true]);\nexit;\n\n// or send the visitor somewhere else\nheader(\"Location: «/dashboard»\", true, 303);\nexit;"},{"id":"php/save-an-uploaded-file","title":"Save an uploaded file","section":"Web","sheet":"php","note":"Never trust the original name. Make your own and check the real type.","tags":"upload files image move_uploaded_file","task":"upload","lang":"php","code":"$file = $_FILES[\"«photo»\"];\n$types = [\"image/jpeg\" => \"jpg\", \"image/png\" => \"png\"];\n\nif ($file[\"error\"] !== UPLOAD_ERR_OK) {\n    exit(\"Upload failed\");\n}\n\n$mime = mime_content_type($file[\"tmp_name\"]);\nif (!isset($types[$mime])) {\n    exit(\"Use a JPG or PNG\");\n}\n\n$name = bin2hex(random_bytes(16)) . \".\" . $types[$mime];\nmove_uploaded_file($file[\"tmp_name\"], \"uploads/$name\");"},{"id":"php/connect-with-pdo","title":"Connect with PDO","section":"Database","sheet":"php","note":"","tags":"mysql database connection dsn sql","lang":"php","code":"$pdo = new PDO(\n    \"mysql:host=localhost;dbname=«shop»;charset=utf8mb4\",\n    getenv(\"DB_USER\"),\n    getenv(\"DB_PASS\"),\n    [\n        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n        PDO::ATTR_EMULATE_PREPARES => false,\n    ],\n);"},{"id":"php/query-safely","title":"Query safely","section":"Database","sheet":"php","note":"Always pass values separately. Never build SQL by joining strings.","tags":"select prepare execute fetch sql injection","task":"database","lang":"php","code":"$stmt = $pdo->prepare(\n    \"SELECT id, name FROM «users» WHERE email = :email\",\n);\n$stmt->execute([\"email\" => $email]);\n\n$one = $stmt->fetch();      // one row, or false\n$all = $stmt->fetchAll();   // the remaining rows"},{"id":"php/insert-update-and-delete","title":"Insert, update and delete","section":"Database","sheet":"php","note":"","tags":"sql save lastInsertId rowCount","lang":"php","code":"$stmt = $pdo->prepare(\n    \"INSERT INTO «users» (name, email) VALUES (?, ?)\",\n);\n$stmt->execute([$name, $email]);\n$id = $pdo->lastInsertId();\n\n$stmt = $pdo->prepare(\"DELETE FROM «users» WHERE id = ?\");\n$stmt->execute([$id]);\necho $stmt->rowCount();"},{"id":"php/run-a-transaction","title":"Run a transaction","section":"Database","sheet":"php","note":"","tags":"commit rollback atomic sql","lang":"php","code":"$pdo->beginTransaction();\ntry {\n    $pdo->prepare(\"UPDATE «accounts» SET total = total - ? WHERE id = ?\")\n        ->execute([$amount, $from]);\n    $pdo->prepare(\"UPDATE «accounts» SET total = total + ? WHERE id = ?\")\n        ->execute([$amount, $to]);\n    $pdo->commit();\n} catch (Throwable $e) {\n    $pdo->rollBack();\n    throw $e;\n}"},{"id":"php/start-a-project-with-composer","title":"Start a project with Composer","section":"Tools","sheet":"php","note":"","tags":"install package dependency autoload require init","task":"new-project","lang":"sh","code":"composer init\ncomposer require «monolog/monolog»\ncomposer require --dev phpunit/phpunit\ncomposer install\ncomposer update"},{"id":"php/run-a-local-server","title":"Run a local server","section":"Tools","sheet":"php","note":"","tags":"serve localhost development start","task":"http-server","lang":"sh","code":"php -S localhost:«8000» -t public"},{"id":"php/write-a-test","title":"Write a test","section":"Tools","sheet":"php","note":"Run it with `vendor/bin/phpunit tests`.","tags":"phpunit unit assert testing","task":"test","lang":"php","code":"\u003c?php\n\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class «Cart»Test extends TestCase\n{\n    public function testItAddsUp(): void\n    {\n        $this->assertSame(4, 2 + 2);\n    }\n}"},{"id":"php/read-command-line-arguments","title":"Read command-line arguments","section":"Tools","sheet":"php","note":"","tags":"argv cli script getopt terminal","task":"cli-args","lang":"php","code":"// php script.php report --limit=5\n$command = $argv[1] ?? \"help\";\n\n// options must come first: php script.php --limit=5\n$options = getopt(\"\", [\"limit:\", \"verbose\"]);\n$limit = (int) ($options[\"limit\"] ?? 10);"}],"id":"php","order":1,"color":"#4F5B93","ink":"#ffffff","name":"PHP","version":"8.3+","lang":"php","file":"snippet.php","aliases":["php"]},{"entries":[{"id":"html/start-a-page","title":"Start a page","section":"Page setup","sheet":"html","note":"","tags":"skeleton boilerplate doctype template head body","task":"new-project","lang":"html","code":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  \u003ctitle>«Page title»\u003c/title>\n  \u003clink rel=\"stylesheet\" href=\"«styles.css»\">\n\u003c/head>\n\u003cbody>\n  \u003cmain>\n    \u003ch1>«Page title»\u003c/h1>\n  \u003c/main>\n  \u003cscript type=\"module\" src=\"«app.js»\">\u003c/script>\n\u003c/body>\n\u003c/html>"},{"id":"html/describe-the-page-for-search-and-sharing","title":"Describe the page for search and sharing","section":"Page setup","sheet":"html","note":"","tags":"meta seo open graph social og description canonical","lang":"html","code":"\u003ctitle>«Page title»\u003c/title>\n\u003cmeta name=\"description\" content=\"«One sentence about this page.»\">\n\u003clink rel=\"canonical\" href=\"«https://example.com/page»\">\n\n\u003cmeta property=\"og:title\" content=\"«Page title»\">\n\u003cmeta property=\"og:description\" content=\"«One sentence about this page.»\">\n\u003cmeta property=\"og:image\" content=\"https://example.com/share.png\">\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\">"},{"id":"html/icons-and-theme-colour","title":"Icons and theme colour","section":"Page setup","sheet":"html","note":"","tags":"favicon apple touch icon browser color-scheme dark","task":"dark-mode","lang":"html","code":"\u003clink rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n\u003clink rel=\"apple-touch-icon\" href=\"/icon-180.png\">\n\u003cmeta name=\"theme-color\" content=\"«#663399»\">\n\u003cmeta name=\"color-scheme\" content=\"light dark\">"},{"id":"html/load-scripts","title":"Load scripts","section":"Page setup","sheet":"html","note":"`defer` and `type=\"module\"` wait for the page to be parsed. `async` runs as soon as it arrives.","tags":"javascript js defer async module import","lang":"html","code":"\u003cscript src=\"«app.js»\" defer>\u003c/script>\n\u003cscript type=\"module\" src=\"«main.js»\">\u003c/script>\n\u003cscript src=\"https://example.com/analytics.js\" async>\u003c/script>"},{"id":"html/load-fonts-and-files-early","title":"Load fonts and files early","section":"Page setup","sheet":"html","note":"","tags":"preload preconnect performance speed fetchpriority","lang":"html","code":"\u003clink rel=\"preconnect\" href=\"https://fonts.example.com\" crossorigin>\n\u003clink rel=\"preload\" href=\"«/fonts/body.woff2»\" as=\"font\"\n      type=\"font/woff2\" crossorigin>\n\u003cimg src=\"hero.jpg\" alt=\"«Describe it»\" fetchpriority=\"high\">"},{"id":"html/lay-out-a-page-with-landmarks","title":"Lay out a page with landmarks","section":"Structure","sheet":"html","note":"Screen readers use these to jump around the page.","tags":"semantic header nav main footer section article aside","lang":"html","code":"\u003cheader>\n  \u003ca href=\"/\">«Site name»\u003c/a>\n  \u003cnav aria-label=\"Main\">\n    \u003ca href=\"/\" aria-current=\"page\">Home\u003c/a>\n    \u003ca href=\"/about\">About\u003c/a>\n  \u003c/nav>\n\u003c/header>\n\n\u003cmain id=\"main\">\n  \u003carticle>\n    \u003ch1>«Article title»\u003c/h1>\n    \u003csection>\n      \u003ch2>First part\u003c/h2>\n    \u003c/section>\n  \u003c/article>\n  \u003caside>Related links\u003c/aside>\n\u003c/main>\n\n\u003cfooter>© 2026 «Site name»\u003c/footer>"},{"id":"html/text-elements","title":"Text elements","section":"Structure","sheet":"html","note":"","tags":"paragraph bold italic code quote mark strong em br","lang":"html","code":"\u003cp>\n  \u003cstrong>Important\u003c/strong>, \u003cem>stressed\u003c/em>,\n  \u003cmark>highlighted\u003c/mark>, \u003ccode>code()\u003c/code>,\n  \u003ckbd>Ctrl\u003c/kbd>, \u003cdel>old\u003c/del> \u003cins>new\u003c/ins>,\n  H\u003csub>2\u003c/sub>O, x\u003csup>2\u003c/sup>\n\u003c/p>\n\n\u003cblockquote cite=\"https://example.com\">\n  \u003cp>«A quoted sentence.»\u003c/p>\n\u003c/blockquote>\n\u003chr>"},{"id":"html/lists","title":"Lists","section":"Structure","sheet":"html","note":"","tags":"ul ol li dl bullet numbered definition","lang":"html","code":"\u003cul>\n  \u003cli>«Bullet»\u003c/li>\n\u003c/ul>\n\n\u003col start=\"3\">\n  \u003cli>Numbered from three\u003c/li>\n\u003c/ol>\n\n\u003cdl>\n  \u003cdt>«Term»\u003c/dt>\n  \u003cdd>Its meaning\u003c/dd>\n\u003c/dl>"},{"id":"html/tables","title":"Tables","section":"Structure","sheet":"html","note":"","tags":"table row column thead tbody th td caption colspan","lang":"html","code":"\u003ctable>\n  \u003ccaption>«Monthly sales»\u003c/caption>\n  \u003cthead>\n    \u003ctr>\n      \u003cth scope=\"col\">Month\u003c/th>\n      \u003cth scope=\"col\">Total\u003c/th>\n    \u003c/tr>\n  \u003c/thead>\n  \u003ctbody>\n    \u003ctr>\n      \u003cth scope=\"row\">January\u003c/th>\n      \u003ctd>120\u003c/td>\n    \u003c/tr>\n    \u003ctr>\n      \u003ctd colspan=\"2\">Spans two columns\u003c/td>\n    \u003c/tr>\n  \u003c/tbody>\n\u003c/table>"},{"id":"html/characters-that-need-escaping","title":"Characters that need escaping","section":"Structure","sheet":"html","note":"","tags":"entities symbols ampersand less than nbsp special","task":"escape-html","lang":"html","code":"\u003cp>&lt;div&gt; &amp; &quot;quotes&quot;\u003c/p>\n\u003cp>10&nbsp;km (never breaks), &copy; &euro; &rarr; &times;\u003c/p>"},{"id":"html/links","title":"Links","section":"Links and media","sheet":"html","note":"","tags":"anchor href target blank email phone download jump","lang":"html","code":"\u003ca href=\"«/contact»\">Contact us\u003c/a>\n\u003ca href=\"#«pricing»\">Jump to pricing\u003c/a>\n\u003ca href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">\n  Opens in a new tab\n\u003c/a>\n\u003ca href=\"mailto:«hi@example.com»\">Email us\u003c/a>\n\u003ca href=\"tel:+15550100\">Call us\u003c/a>\n\u003ca href=\"/report.pdf\" download>Download the report\u003c/a>"},{"id":"html/images","title":"Images","section":"Links and media","sheet":"html","note":"Set `width` and `height` so the page does not jump while loading.","tags":"img picture alt lazy figure caption photo","lang":"html","code":"\u003cimg src=\"«photo.jpg»\" alt=\"«What the photo shows»\"\n     width=\"800\" height=\"600\" loading=\"lazy\">\n\n\u003cfigure>\n  \u003cimg src=\"chart.png\" alt=\"«What the chart shows»\">\n  \u003cfigcaption>«Caption»\u003c/figcaption>\n\u003c/figure>\n\n\u003cimg src=\"divider.svg\" alt=\"\">   \u003c!-- decoration only -->"},{"id":"html/responsive-images","title":"Responsive images","section":"Links and media","sheet":"html","note":"","tags":"srcset sizes picture webp avif mobile retina","lang":"html","code":"\u003cimg src=\"«photo»-800.jpg\" alt=\"«What the photo shows»\"\n     srcset=\"«photo»-400.jpg 400w, «photo»-800.jpg 800w\"\n     sizes=\"(max-width: 600px) 100vw, 50vw\">\n\n\u003cpicture>\n  \u003csource srcset=\"«photo».avif\" type=\"image/avif\">\n  \u003csource srcset=\"«photo».webp\" type=\"image/webp\">\n  \u003cimg src=\"«photo».jpg\" alt=\"«What the photo shows»\">\n\u003c/picture>"},{"id":"html/video-and-audio","title":"Video and audio","section":"Links and media","sheet":"html","note":"","tags":"mp4 player captions track autoplay sound","lang":"html","code":"\u003cvideo controls width=\"640\" poster=\"«poster.jpg»\" preload=\"metadata\">\n  \u003csource src=\"«video.mp4»\" type=\"video/mp4\">\n  \u003ctrack src=\"captions.vtt\" kind=\"captions\" srclang=\"en\"\n         label=\"English\" default>\n\u003c/video>\n\n\u003cvideo autoplay muted loop playsinline src=\"«video.mp4»\">\u003c/video>\n\n\u003caudio controls src=\"sound.mp3\">\u003c/audio>"},{"id":"html/embed-another-page","title":"Embed another page","section":"Links and media","sheet":"html","note":"","tags":"iframe youtube map sandbox","lang":"html","code":"\u003ciframe src=\"«https://example.com/widget»\"\n        title=\"«What is inside»\"\n        width=\"560\" height=\"315\"\n        loading=\"lazy\"\n        sandbox=\"allow-scripts\"\n        allowfullscreen>\u003c/iframe>"},{"id":"html/draw-an-inline-svg-icon","title":"Draw an inline SVG icon","section":"Links and media","sheet":"html","note":"","tags":"svg icon vector path","lang":"html","code":"\u003csvg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"\n     fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"\n     aria-hidden=\"true\">\n  \u003cpath d=\"M5 12h14M13 6l6 6-6 6\"/>\n\u003c/svg>"},{"id":"html/build-a-form","title":"Build a form","section":"Forms","sheet":"html","note":"Every field needs a `label` tied to its `id`, and a `name` to be sent.","tags":"input label submit button post action","task":"form","lang":"html","code":"\u003cform action=\"«/signup»\" method=\"post\">\n  \u003clabel for=\"«email»\">Email\u003c/label>\n  \u003cinput id=\"«email»\" name=\"«email»\" type=\"email\"\n         autocomplete=\"email\" required>\n\n  \u003cbutton type=\"submit\">Sign up\u003c/button>\n\u003c/form>"},{"id":"html/input-types","title":"Input types","section":"Forms","sheet":"html","note":"The type picks the right phone keyboard and the built-in checks.","tags":"text number date password email tel url range color search","lang":"html","code":"\u003cinput type=\"text\" name=\"name\" placeholder=\"Ada Lovelace\">\n\u003cinput type=\"password\" name=\"pass\" autocomplete=\"new-password\">\n\u003cinput type=\"number\" name=\"qty\" min=\"1\" max=\"10\" step=\"1\">\n\u003cinput type=\"tel\" name=\"phone\">\n\u003cinput type=\"url\" name=\"site\">\n\u003cinput type=\"date\" name=\"day\">\n\u003cinput type=\"time\" name=\"at\">\n\u003cinput type=\"range\" name=\"volume\" min=\"0\" max=\"100\">\n\u003cinput type=\"color\" name=\"shade\" value=\"#663399\">\n\u003cinput type=\"search\" name=\"q\">\n\u003cinput type=\"hidden\" name=\"id\" value=\"«42»\">"},{"id":"html/checkboxes-and-radio-buttons","title":"Checkboxes and radio buttons","section":"Forms","sheet":"html","note":"","tags":"choice option fieldset legend checked group toggle","lang":"html","code":"\u003clabel>\n  \u003cinput type=\"checkbox\" name=\"«terms»\" required>\n  I agree to the terms\n\u003c/label>\n\n\u003cfieldset>\n  \u003clegend>«Size»\u003c/legend>\n  \u003clabel>\u003cinput type=\"radio\" name=\"«size»\" value=\"s\"> Small\u003c/label>\n  \u003clabel>\u003cinput type=\"radio\" name=\"«size»\" value=\"l\" checked> Large\u003c/label>\n\u003c/fieldset>"},{"id":"html/dropdowns-suggestions-and-long-text","title":"Dropdowns, suggestions and long text","section":"Forms","sheet":"html","note":"","tags":"select option optgroup datalist textarea autocomplete","lang":"html","code":"\u003clabel for=\"«country»\">Country\u003c/label>\n\u003cselect id=\"«country»\" name=\"«country»\" required>\n  \u003coption value=\"\">Choose one\u003c/option>\n  \u003coption value=\"my\">Malaysia\u003c/option>\n  \u003coption value=\"sg\">Singapore\u003c/option>\n\u003c/select>\n\n\u003clabel for=\"fruit\">Fruit\u003c/label>\n\u003cinput id=\"fruit\" name=\"fruit\" list=\"fruits\">\n\u003cdatalist id=\"fruits\">\n  \u003coption value=\"Apple\">\u003c/option>\n  \u003coption value=\"Mango\">\u003c/option>\n\u003c/datalist>\n\n\u003clabel for=\"note\">Note\u003c/label>\n\u003ctextarea id=\"note\" name=\"note\" rows=\"4\" maxlength=\"500\">\u003c/textarea>"},{"id":"html/validate-without-javascript","title":"Validate without JavaScript","section":"Forms","sheet":"html","note":"Also check on the server. Anyone can skip browser checks.","tags":"required pattern minlength error message regex","lang":"html","code":"\u003clabel for=\"«code»\">Code\u003c/label>\n\u003cinput id=\"«code»\" name=\"«code»\" required\n       minlength=\"3\" maxlength=\"8\"\n       pattern=\"[A-Z]{2}[0-9]+\"\n       title=\"Two capital letters, then numbers\"\n       aria-describedby=\"«code»-help\">\n\u003csmall id=\"«code»-help\">Example: AB123\u003c/small>"},{"id":"html/upload-a-file","title":"Upload a file","section":"Forms","sheet":"html","note":"The form needs `enctype`, or only the file name is sent.","tags":"file input image multiple accept multipart","task":"upload","lang":"html","code":"\u003cform action=\"«/upload»\" method=\"post\" enctype=\"multipart/form-data\">\n  \u003clabel for=\"«photo»\">Photo\u003c/label>\n  \u003cinput id=\"«photo»\" name=\"«photo»\" type=\"file\"\n         accept=\"image/png, image/jpeg\" multiple>\n  \u003cbutton type=\"submit\">Upload\u003c/button>\n\u003c/form>"},{"id":"html/button-types","title":"Button types","section":"Forms","sheet":"html","note":"A button inside a form submits it unless you set `type=\"button\"`.","tags":"submit reset click disabled","lang":"html","code":"\u003cbutton type=\"submit\">Save\u003c/button>\n\u003cbutton type=\"button\">Does not submit\u003c/button>\n\u003cbutton type=\"submit\" formaction=\"/draft\">Save draft\u003c/button>\n\u003cbutton type=\"button\" disabled>Not available\u003c/button>"},{"id":"html/open-a-modal","title":"Open a modal","section":"Interactive","sheet":"html","note":"`showModal()` traps focus and closes with Esc.","tags":"dialog popup overlay window close","task":"modal","lang":"html","code":"\u003cbutton type=\"button\" id=\"open\">Open\u003c/button>\n\n\u003cdialog id=\"«confirm»\" aria-labelledby=\"«confirm»-title\">\n  \u003ch2 id=\"«confirm»-title\">Delete this item?\u003c/h2>\n  \u003cform method=\"dialog\">\n    \u003cbutton value=\"no\">Cancel\u003c/button>\n    \u003cbutton value=\"yes\">Delete\u003c/button>\n  \u003c/form>\n\u003c/dialog>\n\n\u003cscript>\n  const box = document.getElementById(\"«confirm»\");\n  document.getElementById(\"open\").onclick = () => box.showModal();\n  box.onclose = () => console.log(box.returnValue);\n\u003c/script>"},{"id":"html/show-and-hide-with-details","title":"Show and hide with details","section":"Interactive","sheet":"html","note":"Give several the same `name` and only one stays open.","tags":"accordion summary collapse expand faq toggle","lang":"html","code":"\u003cdetails name=\"«faq»\">\n  \u003csummary>«How long does delivery take?»\u003c/summary>\n  \u003cp>Two to four days.\u003c/p>\n\u003c/details>\n\u003cdetails name=\"«faq»\">\n  \u003csummary>Can I return it?\u003c/summary>\n  \u003cp>Yes, within 30 days.\u003c/p>\n\u003c/details>"},{"id":"html/pop-up-a-menu-without-javascript","title":"Pop up a menu without JavaScript","section":"Interactive","sheet":"html","note":"","tags":"popover tooltip dropdown menu popovertarget","lang":"html","code":"\u003cbutton type=\"button\" popovertarget=\"«menu»\">Menu\u003c/button>\n\n\u003cdiv id=\"«menu»\" popover>\n  \u003ca href=\"/settings\">Settings\u003c/a>\n  \u003ca href=\"/logout\">Log out\u003c/a>\n\u003c/div>"},{"id":"html/show-progress-or-a-level","title":"Show progress or a level","section":"Interactive","sheet":"html","note":"","tags":"progress meter bar loading percent","lang":"html","code":"\u003clabel for=\"up\">Uploading\u003c/label>\n\u003cprogress id=\"up\" value=\"«60»\" max=\"100\">60%\u003c/progress>\n\n\u003clabel for=\"disk\">Disk used\u003c/label>\n\u003cmeter id=\"disk\" value=\"0.8\" min=\"0\" max=\"1\"\n       low=\"0.5\" high=\"0.75\" optimum=\"0.2\">80%\u003c/meter>"},{"id":"html/attach-data-to-an-element","title":"Attach data to an element","section":"Interactive","sheet":"html","note":"","tags":"data attribute dataset javascript custom","lang":"html","code":"\u003cbutton type=\"button\" data-user-id=\"«42»\" id=\"follow\">Follow\u003c/button>\n\n\u003cscript>\n  const btn = document.getElementById(\"follow\");\n  btn.addEventListener(\"click\", () => {\n    console.log(btn.dataset.userId);\n  });\n\u003c/script>"},{"id":"html/reuse-markup-with-a-template","title":"Reuse markup with a template","section":"Interactive","sheet":"html","note":"","tags":"template clone repeat component javascript","lang":"html","code":"\u003cul id=\"list\">\u003c/ul>\n\n\u003ctemplate id=\"«row»\">\n  \u003cli>\u003cstrong>\u003c/strong>\u003c/li>\n\u003c/template>\n\n\u003cscript>\n  const tpl = document.getElementById(\"«row»\");\n  for (const name of [\"Ada\", \"Grace\"]) {\n    const node = tpl.content.cloneNode(true);\n    node.querySelector(\"strong\").textContent = name;\n    document.getElementById(\"list\").append(node);\n  }\n\u003c/script>"},{"id":"html/skip-link","title":"Skip link","section":"Accessibility","sheet":"html","note":"Let keyboard users jump past the menu.","tags":"a11y keyboard navigation","lang":"html","code":"\u003cbody>\n  \u003ca class=\"skip-link\" href=\"#main\">Skip to content\u003c/a>\n  \u003cnav aria-label=\"Main\">…\u003c/nav>\n  \u003cmain id=\"main\" tabindex=\"-1\">…\u003c/main>\n\u003c/body>"},{"id":"html/name-things-for-screen-readers","title":"Name things for screen readers","section":"Accessibility","sheet":"html","note":"Use a real element first. Add ARIA only when HTML has no match.","tags":"aria label a11y icon button expanded live","lang":"html","code":"\u003cbutton type=\"button\" aria-label=\"«Close»\">\n  \u003csvg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\u003c/svg>\n\u003c/button>\n\n\u003cbutton type=\"button\" aria-expanded=\"false\" aria-controls=\"«panel»\">\n  Filters\n\u003c/button>\n\u003cdiv id=\"«panel»\" hidden>…\u003c/div>\n\n\u003cp role=\"status\">Saved\u003c/p>    \u003c!-- read out politely -->\n\u003cp role=\"alert\">Failed\u003c/p>    \u003c!-- read out at once -->"},{"id":"html/show-a-field-error","title":"Show a field error","section":"Accessibility","sheet":"html","note":"","tags":"aria-invalid message validation form a11y","lang":"html","code":"\u003clabel for=\"«email»\">Email\u003c/label>\n\u003cinput id=\"«email»\" name=\"«email»\" type=\"email\"\n       aria-invalid=\"true\" aria-describedby=\"«email»-error\">\n\u003cp id=\"«email»-error\">Enter an address like ada@example.com\u003c/p>"},{"id":"html/dates-and-languages","title":"Dates and languages","section":"Accessibility","sheet":"html","note":"","tags":"time datetime lang translate abbr","lang":"html","code":"\u003ctime datetime=\"«2026-12-24»\">24 December\u003c/time>\n\u003cp>They said \u003cspan lang=\"fr\">bonjour\u003c/span>.\u003c/p>\n\u003cabbr title=\"HyperText Markup Language\">HTML\u003c/abbr>\n\u003ccode translate=\"no\">npm install\u003c/code>"}],"id":"html","order":2,"color":"#C93F17","ink":"#ffffff","name":"HTML","version":"Living Standard","lang":"html","file":"index.html","aliases":["html","html5","markup"]},{"entries":[{"id":"css/start-with-a-small-reset","title":"Start with a small reset","section":"Basics","sheet":"css","note":"","tags":"normalize box-sizing margin boilerplate base","task":"new-project","lang":"css","code":"*, *::before, *::after {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\nimg, svg, video {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\nbutton, input, select, textarea {\n  font: inherit;\n}"},{"id":"css/variables","title":"Variables","section":"Basics","sheet":"css","note":"","tags":"custom properties var root theme token","task":"variables","lang":"css","code":":root {\n  --«brand»: #663399;\n  --gap: 1rem;\n}\n\n.button {\n  background: var(--«brand»);\n  padding: var(--gap);\n  color: var(--text, white);   /* white if --text is unset */\n}"},{"id":"css/box-model","title":"Box model","section":"Basics","sheet":"css","note":"","tags":"margin padding border width inline block logical","lang":"css","code":".«card» {\n  width: 100%;\n  max-width: 40rem;\n  margin-inline: auto;        /* left and right */\n  padding: 1rem 1.5rem;       /* top/bottom, left/right */\n  border: 1px solid #ddd;\n  border-radius: 0.75rem;\n  outline: 2px solid red;     /* takes no space */\n}"},{"id":"css/units","title":"Units","section":"Basics","sheet":"css","note":"","tags":"rem em px vh vw percent ch fr dvh","lang":"css","code":".«demo» {\n  font-size: 1.25rem;    /* relative to the root size */\n  padding: 0.5em;        /* relative to this font size */\n  max-width: 65ch;       /* about 65 characters */\n  width: 50%;            /* of the parent */\n  min-height: 100dvh;    /* visible screen height */\n}"},{"id":"css/calculate-sizes","title":"Calculate sizes","section":"Basics","sheet":"css","note":"","tags":"calc min max clamp fluid responsive","lang":"css","code":".«panel» {\n  width: calc(100% - 2rem);\n  width: min(100% - 2rem, 70rem);\n  padding: max(1rem, 3vw);\n  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);\n}"},{"id":"css/select-elements","title":"Select elements","section":"Selectors","sheet":"css","note":"","tags":"class id child descendant sibling attribute","lang":"css","code":".«card» { }              /* class */\n#header { }            /* id */\n.«card» p { }            /* any p inside */\n.«card» > p { }          /* direct children only */\nh2 + p { }             /* p right after an h2 */\nh2 ~ p { }             /* every later sibling p */\na[href^=\"https\"] { }   /* attribute starts with */\ninput[type=\"email\"] { }"},{"id":"css/select-by-position","title":"Select by position","section":"Selectors","sheet":"css","note":"","tags":"nth-child first last odd even zebra","lang":"css","code":"li:first-child { }\nli:last-child { }\nli:nth-child(odd) { }\nli:nth-child(3n) { }          /* 3, 6, 9… */\nli:nth-child(-n + 3) { }      /* the first three */\nli:nth-child(2 of .«active») { }\np:only-child { }"},{"id":"css/select-by-state","title":"Select by state","section":"Selectors","sheet":"css","note":"","tags":"hover focus active disabled checked invalid pseudo","lang":"css","code":"a:hover { }\nbutton:focus-visible { }\nbutton:active { }\ninput:disabled { }\ninput:checked + label { }\ninput:user-invalid { }\nform:focus-within { }"},{"id":"css/select-a-parent-or-a-group","title":"Select a parent or a group","section":"Selectors","sheet":"css","note":"","tags":"has is where not parent specificity","lang":"css","code":".«card»:has(img) { padding: 0; }\nform:has(:user-invalid) button { opacity: 0.5; }\n\n:is(h1, h2, h3) a { color: inherit; }\n:where(ul, ol) { margin: 0; }     /* adds no specificity */\nli:not(:last-child) { margin-bottom: 1rem; }"},{"id":"css/add-content-before-or-after","title":"Add content before or after","section":"Selectors","sheet":"css","note":"","tags":"pseudo element before after content marker selection placeholder","lang":"css","code":".«link»::after {\n  content: \" →\";\n}\n\n.icon::before {\n  content: \"\";\n  display: inline-block;\n  width: 1em;\n  height: 1em;\n  background: currentColor;\n}\n\nli::marker { color: tomato; }\n::selection { background: gold; }\ninput::placeholder { color: gray; }"},{"id":"css/nest-rules","title":"Nest rules","section":"Selectors","sheet":"css","note":"","tags":"nesting ampersand sass scss","lang":"css","code":".«card» {\n  padding: 1rem;\n\n  &:hover { background: #f5f5f5; }\n  &.active { border-color: green; }\n  & h2 { margin: 0; }\n\n  @media (width >= 40rem) {\n    padding: 2rem;\n  }\n}"},{"id":"css/centre-anything","title":"Centre anything","section":"Layout","sheet":"css","note":"","tags":"center middle vertical horizontal align grid place-items","task":"center","lang":"css","code":".«parent» {\n  display: grid;\n  place-items: center;\n  min-height: 100dvh;\n}\n\n.block {\n  width: fit-content;\n  margin-inline: auto;   /* sideways only */\n}"},{"id":"css/flexbox-row","title":"Flexbox row","section":"Layout","sheet":"css","note":"","tags":"flex align justify gap wrap space-between","lang":"css","code":".«row» {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n  align-items: center;              /* up and down */\n  justify-content: space-between;   /* along the row */\n}\n\n.«row» .grow { flex: 1; }           /* fill what is left */\n.«row» .fixed { flex: 0 0 12rem; }\n.«row» .push { margin-left: auto; }"},{"id":"css/flexbox-column","title":"Flexbox column","section":"Layout","sheet":"css","note":"Keeps the footer at the bottom of short pages.","tags":"flex direction sticky footer vertical stack","lang":"css","code":"body {\n  display: flex;\n  flex-direction: column;\n  min-height: 100dvh;\n}\n\nmain { flex: 1; }"},{"id":"css/grid-columns","title":"Grid columns","section":"Layout","sheet":"css","note":"","tags":"grid template fr repeat span area","lang":"css","code":".«grid» {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.wide { grid-column: span 2; }\n.full { grid-column: 1 / -1; }"},{"id":"css/responsive-card-grid","title":"Responsive card grid","section":"Layout","sheet":"css","note":"Fits as many columns as there is room for. No media query needed.","tags":"auto-fit auto-fill minmax cards gallery","lang":"css","code":".«cards» {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, «16rem»), 1fr)\n  );\n  gap: 1.5rem;\n}"},{"id":"css/name-grid-areas","title":"Name grid areas","section":"Layout","sheet":"css","note":"","tags":"template areas sidebar holy grail page layout","lang":"css","code":".«page» {\n  display: grid;\n  grid-template:\n    \"head head\" auto\n    \"side main\" 1fr\n    \"foot foot\" auto / 15rem minmax(0, 1fr);\n}\n\n.«page» > header { grid-area: head; }\n.«page» > aside { grid-area: side; }\n.«page» > main { grid-area: main; }\n.«page» > footer { grid-area: foot; }"},{"id":"css/position-an-element","title":"Position an element","section":"Layout","sheet":"css","note":"","tags":"absolute relative fixed sticky z-index inset overlay badge","lang":"css","code":".«parent» { position: relative; }\n\n.badge {\n  position: absolute;   /* inside .parent */\n  top: -0.5rem;\n  right: -0.5rem;\n}\n\n.overlay {\n  position: fixed;      /* on the screen */\n  inset: 0;\n  z-index: 10;\n}"},{"id":"css/sticky-header","title":"Sticky header","section":"Layout","sheet":"css","note":"","tags":"position scroll top navbar","lang":"css","code":".«header» {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  background: white;\n}\n\nhtml { scroll-padding-top: 5rem; }   /* for #links */"},{"id":"css/keep-a-shape","title":"Keep a shape","section":"Layout","sheet":"css","note":"","tags":"aspect-ratio object-fit image crop cover square","lang":"css","code":".«thumb» {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n  object-position: center top;\n}"},{"id":"css/media-queries","title":"Media queries","section":"Responsive","sheet":"css","note":"Write the phone layout first, then add to it for wider screens.","tags":"breakpoint mobile tablet desktop width print","lang":"css","code":".«nav» { display: none; }\n\n@media (width >= 48rem) {\n  .«nav» { display: flex; }\n}\n\n@media print {\n  .«nav» { display: none; }\n}"},{"id":"css/container-queries","title":"Container queries","section":"Responsive","sheet":"css","note":"Respond to the space a component has, not the whole screen.","tags":"container-type component responsive cqi","lang":"css","code":".«card-wrap» {\n  container-type: inline-size;\n}\n\n@container (width >= 30rem) {\n  .card {\n    display: grid;\n    grid-template-columns: 10rem 1fr;\n  }\n}"},{"id":"css/dark-mode","title":"Dark mode","section":"Responsive","sheet":"css","note":"","tags":"prefers-color-scheme light-dark theme night","task":"dark-mode","lang":"css","code":":root {\n  color-scheme: light dark;\n  --bg: light-dark(#ffffff, #16181c);\n  --text: light-dark(#1c1c1e, #ececec);\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n}\n\n@media (prefers-color-scheme: dark) {\n  .«logo» { filter: invert(1); }\n}"},{"id":"css/respect-reduced-motion","title":"Respect reduced motion","section":"Responsive","sheet":"css","note":"","tags":"accessibility animation prefers a11y","lang":"css","code":"@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}"},{"id":"css/style-text","title":"Style text","section":"Text and colour","sheet":"css","note":"","tags":"font typography size weight line-height letter spacing align","lang":"css","code":".«title» {\n  font-family: \"Inter\", system-ui, sans-serif;\n  font-size: 2rem;\n  font-weight: 700;\n  line-height: 1.1;\n  letter-spacing: -0.02em;\n  text-align: center;\n  text-wrap: balance;\n}"},{"id":"css/load-a-font","title":"Load a font","section":"Text and colour","sheet":"css","note":"","tags":"font-face woff2 custom typeface webfont","lang":"css","code":"@font-face {\n  font-family: \"«Inter»\";\n  src: url(\"/fonts/«Inter».woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-display: swap;\n}\n\nbody { font-family: \"«Inter»\", system-ui, sans-serif; }"},{"id":"css/cut-off-long-text","title":"Cut off long text","section":"Text and colour","sheet":"css","note":"","tags":"truncate ellipsis line-clamp overflow wrap break","lang":"css","code":".«one-line» {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n\n.three-lines {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  overflow: hidden;\n}\n\n.long-words { overflow-wrap: anywhere; }"},{"id":"css/colours","title":"Colours","section":"Text and colour","sheet":"css","note":"","tags":"hex rgb hsl oklch transparent color-mix alpha opacity","lang":"css","code":".«box» {\n  color: #663399;\n  color: rgb(102 51 153);\n  color: rgb(102 51 153 / 50%);\n  color: hsl(270 50% 40%);\n  color: oklch(0.44 0.16 304);\n  background: color-mix(in oklab, #663399, white 80%);\n  border-color: currentColor;\n}"},{"id":"css/gradients","title":"Gradients","section":"Text and colour","sheet":"css","note":"","tags":"linear radial conic background image","lang":"css","code":".«hero» {\n  background: linear-gradient(135deg, #f6d365, #fda085);\n}\n\n.spot {\n  background: radial-gradient(circle at top, white, #ccc);\n}\n\n.photo {\n  background:\n    linear-gradient(transparent, rgb(0 0 0 / 60%)),\n    url(\"«hero.jpg»\") center / cover no-repeat;\n}"},{"id":"css/shadows-and-blur","title":"Shadows and blur","section":"Text and colour","sheet":"css","note":"","tags":"box-shadow drop-shadow text-shadow backdrop filter glass","lang":"css","code":".«card» {\n  box-shadow:\n    0 1px 2px rgb(0 0 0 / 10%),\n    0 8px 24px rgb(0 0 0 / 12%);\n}\n\n.icon { filter: drop-shadow(0 2px 4px rgb(0 0 0 / 30%)); }\n.glass { backdrop-filter: blur(12px); }"},{"id":"css/transition-on-hover","title":"Transition on hover","section":"Motion","sheet":"css","note":"","tags":"animate smooth ease duration transform scale","lang":"css","code":".«button» {\n  transition: background-color 150ms ease, translate 150ms ease;\n}\n\n.«button»:hover {\n  background-color: #4b2673;\n  translate: 0 -2px;\n}"},{"id":"css/keyframe-animation","title":"Keyframe animation","section":"Motion","sheet":"css","note":"","tags":"animate loop spinner loading rotate infinite","lang":"css","code":"@keyframes «spin» {\n  to { rotate: 1turn; }\n}\n\n.loader {\n  width: 2rem;\n  aspect-ratio: 1;\n  border: 3px solid #ddd;\n  border-top-color: #333;\n  border-radius: 50%;\n  animation: «spin» 800ms linear infinite;\n}"},{"id":"css/fade-in-when-shown","title":"Fade in when shown","section":"Motion","sheet":"css","note":"Works when `display` changes from `none`, such as an opening dialog.","tags":"starting-style allow-discrete enter dialog popover","task":"modal","lang":"css","code":"dialog {\n  opacity: 0;\n  transition:\n    opacity «200ms»,\n    display «200ms» allow-discrete,\n    overlay «200ms» allow-discrete;\n}\n\ndialog[open] {\n  opacity: 1;\n\n  @starting-style { opacity: 0; }\n}\n\ndialog::backdrop { background: rgb(0 0 0 / 50%); }"},{"id":"css/scroll-smoothly-and-snap","title":"Scroll smoothly and snap","section":"Motion","sheet":"css","note":"","tags":"scroll-snap carousel slider smooth horizontal","lang":"css","code":"html { scroll-behavior: smooth; }\n\n.«carousel» {\n  display: flex;\n  gap: 1rem;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n\n.«carousel» > * {\n  flex: 0 0 80%;\n  scroll-snap-align: center;\n}"},{"id":"css/button","title":"Button","section":"Ready-made parts","sheet":"css","note":"","tags":"component cta focus hover disabled","lang":"css","code":".«button» {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  padding: 0 1.25rem;\n  border: 0;\n  border-radius: 0.5rem;\n  background: #663399;\n  color: white;\n  font: inherit;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.«button»:hover { background: #4b2673; }\n.«button»:focus-visible {\n  outline: 3px solid #b18cd9;\n  outline-offset: 2px;\n}\n.«button»:disabled { opacity: 0.5; cursor: not-allowed; }"},{"id":"css/form-field","title":"Form field","section":"Ready-made parts","sheet":"css","note":"","tags":"input label component error focus","task":"form","lang":"css","code":".«field» {\n  display: grid;\n  gap: 0.375rem;\n}\n\n.«field» input {\n  padding: 0.625rem 0.75rem;\n  border: 1px solid #8a8a8a;\n  border-radius: 0.5rem;\n  font: inherit;\n}\n\n.«field» input:focus-visible {\n  outline: 2px solid #663399;\n  outline-offset: 1px;\n}\n\n.«field» input:user-invalid { border-color: #c62828; }"},{"id":"css/hide-text-but-keep-it-for-screen-readers","title":"Hide text but keep it for screen readers","section":"Ready-made parts","sheet":"css","note":"","tags":"visually hidden sr-only accessibility a11y","lang":"css","code":".«visually-hidden» {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}"},{"id":"css/control-which-rule-wins","title":"Control which rule wins","section":"Ready-made parts","sheet":"css","note":"Later layers beat earlier ones, whatever the selector.","tags":"cascade layer specificity important override supports","lang":"css","code":"@layer reset, «components», utilities;\n\n@layer «components» {\n  .card { padding: 1rem; }\n}\n\n@layer utilities {\n  .p-0 { padding: 0; }\n}\n\n@supports (display: grid) {\n  .card { display: grid; }\n}"}],"id":"css","order":3,"color":"#663399","ink":"#ffffff","name":"CSS","version":"Baseline 2024","lang":"css","file":"styles.css","aliases":["css","css3","style","styles"]},{"entries":[{"id":"python/print-and-read-input","title":"Print and read input","section":"Basics","sheet":"python","note":"","tags":"hello world output input console","task":"print","lang":"python","code":"print(\"Hello, «World»!\")\nprint(\"a\", \"b\", sep=\", \", end=\"\\n\")\n\nname = input(\"Your name: \")\nprint(f\"Hi {name}\")"},{"id":"python/variables-and-types","title":"Variables and types","section":"Basics","sheet":"python","note":"","tags":"string int float bool none assign convert cast","task":"variables","lang":"python","code":"«name» = \"Ada\"\nage = 36\nprice = 9.99\nactive = True\nnothing = None\n\nnumber = int(\"42\")\ntext = str(42)\nprint(type(«name»), isinstance(age, int))"},{"id":"python/run-code-only-as-a-script","title":"Run code only as a script","section":"Basics","sheet":"python","note":"","tags":"main entry point __name__ import","lang":"python","code":"def «main»() -> None:\n    print(\"Running\")\n\n\nif __name__ == \"__main__\":\n    «main»()"},{"id":"python/operators-worth-knowing","title":"Operators worth knowing","section":"Basics","sheet":"python","note":"","tags":"floor divide modulo power walrus chained in is","lang":"python","code":"7 // 2          # 3, whole division\n7 % 2           # 1, remainder\n2 ** 10         # 1024\n0 \u003c x \u003c 10      # chained comparison\n\"a\" in \"cat\"    # True\nx is None       # check for None with \"is\"\nname = user_name or \"Guest\"\n\nif (n := len(items)) > 10:\n    print(f\"{n} is too many\")"},{"id":"python/put-values-in-a-string","title":"Put values in a string","section":"Strings","sheet":"python","note":"","tags":"fstring format interpolate decimals pad","task":"string-format","lang":"python","code":"«name», total = \"Ada\", 1234.5\n\nf\"Hi {«name»}\"\nf\"{total:,.2f}\"     # 1,234.50\nf\"{0.256:.1%}\"      # 25.6%\nf\"{7:03}\"           # 007\nf\"{«name»:>10}\"       # right-aligned, 10 wide\nf\"{total=}\"         # total=1234.5, for debugging"},{"id":"python/split-and-join","title":"Split and join","section":"Strings","sheet":"python","note":"","tags":"list csv separator lines","task":"split-join","lang":"python","code":"parts = \"red,green,blue\".split(\"«,»\")\nline = \" | \".join(parts)\n\nrows = text.splitlines()\nkey, _, value = \"size=10\".partition(\"=\")"},{"id":"python/change-and-search-text","title":"Change and search text","section":"Strings","sheet":"python","note":"","tags":"replace strip upper lower find startswith slice","lang":"python","code":"text = \"  Hello World  \"\n\ntext.strip()\ntext.lower()\ntext.replace(\"World\", \"«Ada»\")\n\"World\" in text\ntext.startswith(\"http\")\ntext.find(\"World\")      # -1 if absent\n\ns = \"abcdef\"\ns[0], s[-1], s[1:4], s[::-1]   # a, f, bcd, fedcba"},{"id":"python/match-a-pattern","title":"Match a pattern","section":"Strings","sheet":"python","note":"","tags":"regex regexp re findall sub","task":"regex","lang":"python","code":"import re\n\nm = re.search(r\"(?P\u003cyear>\\d{4})-(?P\u003cmonth>\\d{2})\", text)\nif m:\n    print(m[\"year\"], m[\"month\"])\n\ntags = re.findall(r\"#\\w+\", text)\nclean = re.sub(r\"\\s+\", \" \", text)"},{"id":"python/lists","title":"Lists","section":"Collections","sheet":"python","note":"","tags":"array append pop insert remove slice","task":"list","lang":"python","code":"«items» = [\"a\", \"b\"]\n«items».append(\"c\")\n«items».insert(0, \"z\")\n«items».extend([\"d\", \"e\"])\n\nlast = «items».pop()\n«items».remove(\"a\")      # the first match\nfirst_two = «items»[:2]\ntotal = len(«items»)"},{"id":"python/dictionaries","title":"Dictionaries","section":"Collections","sheet":"python","note":"","tags":"map hash key value object get","task":"dictionary","lang":"python","code":"«user» = {\"name\": \"Ada\", \"age\": 36}\n«user»[\"email\"] = \"ada@example.com\"\n\n«user».get(\"city\", \"unknown\")   # no error if missing\nage = «user».pop(\"age\")\n\nif \"name\" in «user»:\n    print(«user»[\"name\"])\n\nfor key, value in «user».items():\n    print(key, value)\n\nmerged = «user» | {\"role\": \"admin\"}"},{"id":"python/transform-and-filter","title":"Transform and filter","section":"Collections","sheet":"python","note":"","tags":"comprehension map filter sum any all","task":"map-filter","lang":"python","code":"«prices» = [5, 12, 30]\n\ndoubled = [p * 2 for p in «prices»]\ncheap = [p for p in «prices» if p \u003c 20]\nby_name = {u[\"name\"]: u for u in users}\ntotal = sum(«prices»)\n\nany(p > 20 for p in «prices»)\nall(p > 0 for p in «prices»)"},{"id":"python/sort","title":"Sort","section":"Collections","sheet":"python","note":"","tags":"order sorted key reverse min max","task":"sort","lang":"python","code":"numbers.sort()                        # in place\nnewest = sorted(numbers, reverse=True)   # a new list\n\n«users».sort(key=lambda u: u[\"«age»\"])\noldest = max(«users», key=lambda u: u[\"«age»\"])\n\n# by last name, then first name\n«users».sort(key=lambda u: (u[\"last\"], u[\"first\"]))"},{"id":"python/sets-and-tuples","title":"Sets and tuples","section":"Collections","sheet":"python","note":"","tags":"unique union intersection unpack immutable","lang":"python","code":"a = {1, 2, 3}\nb = {3, 4}\na | b        # union\na & b        # in both\na - b        # only in a\nunique = list(set(«items»))\n\npoint = (3, 4)\nx, y = point\nfirst, *rest = [1, 2, 3]"},{"id":"python/count-and-group","title":"Count and group","section":"Collections","sheet":"python","note":"","tags":"counter defaultdict collections frequency","lang":"python","code":"from collections import Counter, defaultdict\n\ncounts = Counter(\"banana\")\ncounts.most_common(2)      # [('a', 3), ('n', 2)]\n\ngroups = defaultdict(list)\nfor user in «users»:\n    groups[user[\"city\"]].append(user)"},{"id":"python/if-and-else","title":"If and else","section":"Control flow","sheet":"python","note":"","tags":"condition elif ternary branch","task":"if","lang":"python","code":"if «age» >= 18:\n    print(\"Adult\")\nelif «age» >= 13:\n    print(\"Teen\")\nelse:\n    print(\"Child\")\n\nlabel = \"Adult\" if «age» >= 18 else \"Minor\""},{"id":"python/loop-over-items","title":"Loop over items","section":"Control flow","sheet":"python","note":"","tags":"for while enumerate zip range break continue iterate","task":"loop","lang":"python","code":"for item in «items»:\n    print(item)\n\nfor i, item in enumerate(«items», start=1):\n    print(i, item)\n\nfor name, score in zip(names, scores):\n    print(name, score)\n\nfor n in range(0, 10, 2):\n    print(n)            # 0, 2, 4, 6, 8\n\nwhile queue:\n    task = queue.pop()"},{"id":"python/match-a-value","title":"Match a value","section":"Control flow","sheet":"python","note":"","tags":"switch case structural pattern","task":"match","lang":"python","code":"match «command».split():\n    case [\"go\", direction]:\n        print(f\"Going {direction}\")\n    case [\"quit\" | \"exit\"]:\n        print(\"Bye\")\n    case _:\n        print(\"Unknown\")"},{"id":"python/write-a-function","title":"Write a function","section":"Functions","sheet":"python","note":"","tags":"def return default arguments type hints keyword","task":"function","lang":"python","code":"def «greet»(name: str, title: str | None = None) -> str:\n    \"\"\"Return a polite greeting.\"\"\"\n    return f\"{title} {name}\" if title else name\n\n\n«greet»(\"Ada\")\n«greet»(\"Ada\", title=\"Dr\")"},{"id":"python/accept-any-number-of-arguments","title":"Accept any number of arguments","section":"Functions","sheet":"python","note":"","tags":"args kwargs variadic star unpack","lang":"python","code":"def «report»(*values: int, **options: str) -> None:\n    print(sum(values), options)\n\n\n«report»(1, 2, 3, unit=\"kg\")\n«report»(*[4, 5], **{\"unit\": \"cm\"})"},{"id":"python/default-to-an-empty-list-safely","title":"Default to an empty list safely","section":"Functions","sheet":"python","note":"A default value is created once and shared between calls.","tags":"mutable default bug gotcha","lang":"python","code":"def «add_item»(item: str, items: list[str] | None = None):\n    items = items if items is not None else []\n    items.append(item)\n    return items"},{"id":"python/wrap-a-function-with-a-decorator","title":"Wrap a function with a decorator","section":"Functions","sheet":"python","note":"","tags":"decorator wraps timing cache functools","lang":"python","code":"import time\nfrom functools import cache, wraps\n\n\ndef «timed»(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        try:\n            return func(*args, **kwargs)\n        finally:\n            print(func.__name__, time.perf_counter() - start)\n    return wrapper\n\n\n@«timed»\ndef work(): ...\n\n\n@cache                      # remember past results\ndef fib(n: int) -> int:\n    return n if n \u003c 2 else fib(n - 1) + fib(n - 2)"},{"id":"python/generate-values-one-at-a-time","title":"Generate values one at a time","section":"Functions","sheet":"python","note":"","tags":"yield generator lazy iterator memory","lang":"python","code":"def «read_lines»(path: str):\n    with open(path, encoding=\"utf-8\") as file:\n        for line in file:\n            yield line.rstrip(\"\\n\")\n\n\ntotal = sum(len(line) for line in «read_lines»(\"big.log\"))"},{"id":"python/write-a-class","title":"Write a class","section":"Classes","sheet":"python","note":"","tags":"object oop init self property method","task":"class","lang":"python","code":"class «User»:\n    def __init__(self, name: str, age: int = 0) -> None:\n        self.name = name\n        self._age = age\n\n    @property\n    def is_adult(self) -> bool:\n        return self._age >= 18\n\n    def __repr__(self) -> str:\n        return f\"«User»({self.name!r})\"\n\n\nuser = «User»(\"Ada\", 36)\nprint(user.is_adult)"},{"id":"python/data-classes","title":"Data classes","section":"Classes","sheet":"python","note":"Writes `__init__`, `__repr__` and `==` for you.","tags":"dataclass struct record frozen field","lang":"python","code":"from dataclasses import dataclass, field\n\n\n@dataclass\nclass «Product»:\n    name: str\n    price: float = 0.0\n    tags: list[str] = field(default_factory=list)\n\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int"},{"id":"python/inherit-and-override","title":"Inherit and override","section":"Classes","sheet":"python","note":"","tags":"extends super abstract abc subclass","lang":"python","code":"from abc import ABC, abstractmethod\n\n\nclass «Shape»(ABC):\n    @abstractmethod\n    def area(self) -> float: ...\n\n\nclass Square(«Shape»):\n    def __init__(self, side: float) -> None:\n        super().__init__()\n        self.side = side\n\n    def area(self) -> float:\n        return self.side ** 2"},{"id":"python/enums","title":"Enums","section":"Classes","sheet":"python","note":"","tags":"enumeration constant strenum auto","lang":"python","code":"from enum import StrEnum\n\n\nclass «Status»(StrEnum):\n    DRAFT = \"draft\"\n    LIVE = \"live\"\n\n\nstatus = «Status»(\"live\")        # ValueError if unknown\nprint(status.name, status.value)"},{"id":"python/catch-an-error","title":"Catch an error","section":"Errors","sheet":"python","note":"","tags":"exception try except finally raise","task":"errors","lang":"python","code":"try:\n    value = int(«text»)\nexcept ValueError as err:\n    print(f\"Not a number: {err}\")\nexcept (KeyError, IndexError):\n    raise\nelse:\n    print(\"Worked\", value)\nfinally:\n    print(\"Always runs\")"},{"id":"python/raise-your-own-exception","title":"Raise your own exception","section":"Errors","sheet":"python","note":"","tags":"custom throw error from","lang":"python","code":"class «OutOfStock»(Exception):\n    \"\"\"Nothing left to sell.\"\"\"\n\n\ndef reserve(stock: dict[str, int], sku: str) -> None:\n    try:\n        left = stock[sku]\n    except KeyError as err:\n        raise «OutOfStock»(f\"No such item: {sku}\") from err\n    if left \u003c 1:\n        raise «OutOfStock»(sku)"},{"id":"python/log-what-happens","title":"Log what happens","section":"Errors","sheet":"python","note":"","tags":"logging debug info warning print","lang":"python","code":"import logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s %(message)s\",\n)\nlog = logging.getLogger(__name__)\n\nlog.info(\"Started %s\", «job_name»)\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    log.exception(\"Failed\")   # includes the traceback"},{"id":"python/read-a-file","title":"Read a file","section":"Files and data","sheet":"python","note":"","tags":"open load lines pathlib with","task":"read-file","lang":"python","code":"from pathlib import Path\n\ntext = Path(\"«notes.txt»\").read_text(encoding=\"utf-8\")\n\nwith open(\"«notes.txt»\", encoding=\"utf-8\") as file:\n    for line in file:\n        print(line.rstrip())"},{"id":"python/write-a-file","title":"Write a file","section":"Files and data","sheet":"python","note":"","tags":"save append create mkdir pathlib","task":"write-file","lang":"python","code":"from pathlib import Path\n\npath = Path(\"out/«notes.txt»\")\npath.parent.mkdir(parents=True, exist_ok=True)\npath.write_text(\"Hello\\n\", encoding=\"utf-8\")\n\nwith path.open(\"a\", encoding=\"utf-8\") as file:\n    file.write(\"One more line\\n\")"},{"id":"python/work-with-folders-and-paths","title":"Work with folders and paths","section":"Files and data","sheet":"python","note":"","tags":"pathlib glob directory exists list join","lang":"python","code":"from pathlib import Path\n\nfolder = Path(\"«data»\")\nfile = folder / \"2026\" / \"report.csv\"\n\nfile.exists(), file.name, file.stem, file.suffix\n\nfor path in folder.rglob(\"*.csv\"):\n    print(path, path.stat().st_size)"},{"id":"python/read-and-write-json","title":"Read and write JSON","section":"Files and data","sheet":"python","note":"","tags":"parse dumps loads load dump","task":"json","lang":"python","code":"import json\n\ndata = json.loads('{\"name\": \"Ada\"}')\ntext = json.dumps(data, indent=2, ensure_ascii=False)\n\nwith open(\"«data.json»\", encoding=\"utf-8\") as file:\n    data = json.load(file)\n\nwith open(\"«data.json»\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(data, file, indent=2)"},{"id":"python/read-and-write-csv","title":"Read and write CSV","section":"Files and data","sheet":"python","note":"","tags":"spreadsheet rows dictreader dictwriter","lang":"python","code":"import csv\n\nwith open(\"«data.csv»\", newline=\"\", encoding=\"utf-8\") as file:\n    rows = list(csv.DictReader(file))\n\nwith open(\"out.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"name\", \"age\"])\n    writer.writeheader()\n    writer.writerows(rows)"},{"id":"python/work-with-dates","title":"Work with dates","section":"Files and data","sheet":"python","note":"On Windows, run `pip install tzdata` once so time zones are found.","tags":"time datetime format parse timezone timedelta now","task":"dates","lang":"python","code":"from datetime import datetime, timedelta\nfrom zoneinfo import ZoneInfo\n\nnow = datetime.now(ZoneInfo(\"«UTC»\"))\nprint(now.strftime(\"%Y-%m-%d %H:%M\"))\nprint(now.isoformat())\n\nnext_week = now + timedelta(days=7)\nstart = datetime.fromisoformat(\"2026-01-01T09:00:00+00:00\")\nprint((now - start).days)"},{"id":"python/read-an-environment-variable","title":"Read an environment variable","section":"Files and data","sheet":"python","note":"","tags":"os environ config secret dotenv","task":"env","lang":"python","code":"import os\n\nkey = os.environ[\"«API_KEY»\"]            # error if missing\ndebug = os.environ.get(\"DEBUG\", \"0\") == \"1\""},{"id":"python/query-a-database","title":"Query a database","section":"Files and data","sheet":"python","note":"Pass values separately with `?`. Never build SQL with an f-string.","tags":"sqlite sql select insert sqlite3 injection","task":"database","lang":"python","code":"import sqlite3\n\ndb = sqlite3.connect(\"«app.db»\")\ndb.row_factory = sqlite3.Row\n\nwith db:    # commits, or rolls back on an error\n    db.execute(\n        \"CREATE TABLE IF NOT EXISTS «users» \"\n        \"(id INTEGER PRIMARY KEY, name TEXT)\"\n    )\n    db.execute(\"INSERT INTO «users» (name) VALUES (?)\", (\"Ada\",))\n\nrows = db.execute(\n    \"SELECT * FROM «users» WHERE name = ?\", (\"Ada\",)\n).fetchall()\nprint(rows[0][\"name\"])\ndb.close()"},{"id":"python/call-an-api","title":"Call an API","section":"Web and async","sheet":"python","note":"Needs `pip install requests`.","tags":"http request get post fetch rest requests","task":"http-get","lang":"python","code":"import requests\n\nres = requests.get(\n    \"«https://api.example.com/users»\",\n    params={\"page\": 1},\n    timeout=10,\n)\nres.raise_for_status()\nusers = res.json()\n\nrequests.post(\n    \"«https://api.example.com/users»\",\n    json={\"name\": \"Ada\"},\n    timeout=10,\n)"},{"id":"python/build-a-small-api","title":"Build a small API","section":"Web and async","sheet":"python","note":"Needs `pip install \"fastapi[standard]\"`. Start it with `fastapi dev main.py`.","tags":"server fastapi route endpoint rest","task":"http-server","lang":"python","code":"from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n«users»: dict[int, dict] = {}\n\n\nclass NewUser(BaseModel):\n    name: str\n\n\n@app.get(\"/«users»/{user_id}\")\ndef read_user(user_id: int):\n    if user_id not in «users»:\n        raise HTTPException(404, \"No such user\")\n    return «users»[user_id]\n\n\n@app.post(\"/«users»\", status_code=201)\ndef create_user(user: NewUser):\n    «users»[len(«users») + 1] = user.model_dump()\n    return user"},{"id":"python/run-tasks-at-the-same-time","title":"Run tasks at the same time","section":"Web and async","sheet":"python","note":"","tags":"asyncio await concurrent parallel taskgroup gather","task":"async","lang":"python","code":"import asyncio\n\n\nasync def «fetch»(n: int) -> int:\n    await asyncio.sleep(1)\n    return n * 2\n\n\nasync def main() -> None:\n    async with asyncio.TaskGroup() as group:\n        a = group.create_task(«fetch»(1))\n        b = group.create_task(«fetch»(2))\n    print(a.result(), b.result())   # after 1 second, not 2\n\n\nasyncio.run(main())"},{"id":"python/escape-html","title":"Escape HTML","section":"Web and async","sheet":"python","note":"","tags":"xss security html unescape","task":"escape-html","lang":"python","code":"from html import escape\n\nsafe = escape(\"«\u003cb>hi\u003c/b>»\")   # &lt;b&gt;hi&lt;/b&gt;"},{"id":"python/hash-and-check-a-password","title":"Hash and check a password","section":"Web and async","sheet":"python","note":"","tags":"scrypt hashlib security login salt","task":"password","lang":"python","code":"import hashlib\nimport hmac\nimport os\n\n\ndef hash_password(password: str) -> str:\n    salt = os.urandom(16)\n    key = hashlib.scrypt(\n        password.encode(), salt=salt, n=2**14, r=8, p=5\n    )\n    return f\"{salt.hex()}:{key.hex()}\"\n\n\ndef check_password(password: str, saved: str) -> bool:\n    salt, key = (bytes.fromhex(p) for p in saved.split(\":\"))\n    test = hashlib.scrypt(\n        password.encode(), salt=salt, n=2**14, r=8, p=5\n    )\n    return hmac.compare_digest(test, key)"},{"id":"python/start-a-project","title":"Start a project","section":"Tools","sheet":"python","note":"On Windows, activate with `.venv\\Scripts\\activate`.","tags":"venv virtual environment pip install requirements","task":"new-project","lang":"sh","code":"python -m venv .venv\nsource .venv/bin/activate\npip install «requests»\npip freeze > requirements.txt\npip install -r requirements.txt"},{"id":"python/write-a-test","title":"Write a test","section":"Tools","sheet":"python","note":"Needs `pip install pytest`. Run it with `pytest`.","tags":"pytest unit assert testing parametrize fixture","task":"test","lang":"python","code":"import pytest\n\n\n@pytest.mark.parametrize(\n    (\"a\", \"b\", \"expected\"),\n    [(1, 2, 3), (0, 0, 0)],\n)\ndef test_«add»(a, b, expected):\n    assert a + b == expected\n\n\ndef test_error():\n    with pytest.raises(ValueError):\n        int(\"nope\")"},{"id":"python/read-command-line-arguments","title":"Read command-line arguments","section":"Tools","sheet":"python","note":"","tags":"argparse cli script argv terminal","task":"cli-args","lang":"python","code":"import argparse\n\nparser = argparse.ArgumentParser(description=\"«Resize images»\")\nparser.add_argument(\"path\")\nparser.add_argument(\"--limit\", type=int, default=10)\nparser.add_argument(\"-v\", \"--verbose\", action=\"store_true\")\nargs = parser.parse_args()\n\nprint(args.path, args.limit, args.verbose)"},{"id":"python/run-another-program","title":"Run another program","section":"Tools","sheet":"python","note":"","tags":"subprocess shell command execute","task":"run-command","lang":"python","code":"import subprocess\n\nresult = subprocess.run(\n    [\"«git»\", \"--version\"],\n    capture_output=True, text=True, check=True,\n)\nprint(result.stdout)"}],"id":"python","order":4,"color":"#FFD43B","ink":"#1c1c1e","name":"Python","version":"3.11+","lang":"python","file":"main.py","aliases":["python","python3","py"]},{"entries":[{"id":"rust/print-output","title":"Print output","section":"Basics","sheet":"rust","note":"","tags":"hello world println debug main format","task":"print","lang":"rust","code":"fn main() {\n    println!(\"Hello, «World»!\");\n    eprintln!(\"This goes to stderr\");\n\n    let point = (1, 2);\n    println!(\"{point:?}\");      // debug format\n    dbg!(point);                // with file and line\n}"},{"id":"rust/variables-and-types","title":"Variables and types","section":"Basics","sheet":"rust","note":"Variables cannot change unless you write `mut`.","tags":"let mut const shadow integer float bool cast","task":"variables","lang":"rust","code":"let «name» = \"Ada\";\nlet mut count = 0;\ncount += 1;\n\nlet big: u64 = 1_000_000;\nlet price: f64 = 9.99;\nlet number: i32 = \"42\".parse().unwrap_or(0);\nlet small = big as u32;\n\nconst MAX_ITEMS: usize = 50;"},{"id":"rust/tuples-and-arrays","title":"Tuples and arrays","section":"Basics","sheet":"rust","note":"","tags":"fixed size destructure index slice","lang":"rust","code":"let «point» = (3, \"north\");\nlet (x, direction) = «point»;\nprintln!(\"{} {}\", «point».0, direction);\n\nlet nums = [1, 2, 3, 4];\nlet zeros = [0; 10];\nlet middle = &nums[1..3];     // [2, 3]"},{"id":"rust/string-and-str","title":"String and &str","section":"Strings","sheet":"rust","note":"`String` owns its text. `&str` borrows it. Take `&str` in function arguments.","tags":"owned borrowed convert push to_string","lang":"rust","code":"let mut owned = String::from(\"«Hello»\");\nowned.push_str(\", world\");\nowned.push('!');\n\nlet borrowed: &str = &owned;\nlet again: String = borrowed.to_string();\n\nprintln!(\"{} bytes\", owned.len());\nprintln!(\"{} characters\", owned.chars().count());"},{"id":"rust/put-values-in-a-string","title":"Put values in a string","section":"Strings","sheet":"rust","note":"","tags":"format interpolate decimals pad width","task":"string-format","lang":"rust","code":"let «name» = \"Ada\";\nlet total = 1234.5;\n\nlet text = format!(\"Hi {«name»}, you owe {total:.2}\");\nlet padded = format!(\"{:03}\", 7);        // 007\nlet right = format!(\"{«name»:>10}\");\nlet sum = format!(\"{}\", 1 + 2);"},{"id":"rust/split-and-join","title":"Split and join","section":"Strings","sheet":"rust","note":"","tags":"separator collect vec lines","task":"split-join","lang":"rust","code":"let parts: Vec\u003c&str> = \"red,green,blue\".split('«,»').collect();\nlet line = parts.join(\" | \");\n\nfor row in text.lines() {\n    println!(\"{row}\");\n}\n\nif let Some((key, value)) = \"size=10\".split_once('=') {\n    println!(\"{key} is {value}\");\n}"},{"id":"rust/change-and-search-text","title":"Change and search text","section":"Strings","sheet":"rust","note":"","tags":"replace trim uppercase contains starts find","lang":"rust","code":"let text = \"  Hello World  \";\n\ntext.trim();\ntext.to_lowercase();\ntext.replace(\"World\", \"«Ada»\");\ntext.contains(\"World\");\ntext.trim().starts_with(\"Hello\");\nlet position: Option\u003cusize> = text.find(\"World\");"},{"id":"rust/match-a-pattern","title":"Match a pattern","section":"Strings","sheet":"rust","note":"Needs `cargo add regex`.","tags":"regex regexp captures replace","task":"regex","lang":"rust","code":"use regex::Regex;\n\nlet re = Regex::new(r\"(?\u003cyear>\\d{4})-(?\u003cmonth>\\d{2})\").unwrap();\n\nif let Some(m) = re.captures(text) {\n    println!(\"{} {}\", &m[\"year\"], &m[\"month\"]);\n}\n\nlet clean = Regex::new(r\"\\s+\").unwrap().replace_all(text, \" \");"},{"id":"rust/move-borrow-and-clone","title":"Move, borrow and clone","section":"Ownership","sheet":"rust","note":"A value has one owner. Pass a reference to use it without taking it.","tags":"ownership reference borrow checker moved value","lang":"rust","code":"let «name» = String::from(\"Ada\");\n\nlet moved = «name»;              // `«name»` is gone now\nlet copy = moved.clone();      // a second String\nlet size = measure(&moved);    // only borrowed\nprintln!(\"{moved} {copy} {size}\");\n\nfn measure(text: &str) -> usize {\n    text.len()\n}"},{"id":"rust/change-a-borrowed-value","title":"Change a borrowed value","section":"Ownership","sheet":"rust","note":"You can have many `&` references or one `&mut`, never both at once.","tags":"mutable reference mut deref","lang":"rust","code":"fn «add_tag»(tags: &mut Vec\u003cString>, tag: &str) {\n    tags.push(tag.to_string());\n}\n\nlet mut tags = Vec::new();\n«add_tag»(&mut tags, \"new\");\n\nlet mut n = 5;\nlet r = &mut n;\n*r += 1;"},{"id":"rust/lifetimes","title":"Lifetimes","section":"Ownership","sheet":"rust","note":"Says the returned reference lives as long as the inputs.","tags":"lifetime 'a static reference struct","lang":"rust","code":"fn «longest»\u003c'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}\n\nstruct Parser\u003c'a> {\n    input: &'a str,\n}"},{"id":"rust/share-ownership","title":"Share ownership","section":"Ownership","sheet":"rust","note":"","tags":"rc arc refcell mutex box smart pointer heap","lang":"rust","code":"use std::cell::RefCell;\nuse std::rc::Rc;\n\nlet boxed: Box\u003ci32> = Box::new(5);     // one owner, on the heap\n\nlet shared = Rc::new(RefCell::new(vec![1]));\nlet other = Rc::clone(&shared);\nother.borrow_mut().push(2);\nprintln!(\"{:?}\", shared.borrow());     // [1, 2]"},{"id":"rust/vectors","title":"Vectors","section":"Collections","sheet":"rust","note":"","tags":"vec list array push pop insert remove","task":"list","lang":"rust","code":"let mut «items» = vec![\"a\", \"b\"];\n«items».push(\"c\");\n«items».insert(0, \"z\");\n\nlet last: Option\u003c&str> = «items».pop();\nlet first = «items».remove(0);\n\nif let Some(item) = «items».get(1) {\n    println!(\"{item}\");\n}\nprintln!(\"{}\", «items».len());"},{"id":"rust/hash-maps","title":"Hash maps","section":"Collections","sheet":"rust","note":"","tags":"hashmap dictionary key value entry count","task":"dictionary","lang":"rust","code":"use std::collections::HashMap;\n\nlet mut «ages» = HashMap::from([(\"Ada\", 36)]);\n«ages».insert(\"Alan\", 41);\n«ages».remove(\"Alan\");\n\nif let Some(age) = «ages».get(\"Ada\") {\n    println!(\"{age}\");\n}\n\n*«ages».entry(\"Grace\").or_insert(0) += 1;\n\nfor (name, age) in &«ages» {\n    println!(\"{name}: {age}\");\n}"},{"id":"rust/map-filter-and-sum","title":"Map, filter and sum","section":"Collections","sheet":"rust","note":"","tags":"iterator transform collect fold any all find","task":"map-filter","lang":"rust","code":"let «prices» = vec![5, 12, 30];\n\nlet doubled: Vec\u003ci32> = «prices».iter().map(|p| p * 2).collect();\nlet cheap: Vec\u003ci32> =\n    «prices».iter().copied().filter(|&p| p \u003c 20).collect();\nlet total: i32 = «prices».iter().sum();\n\nlet has_big = «prices».iter().any(|&p| p > 20);\nlet found = «prices».iter().find(|&&p| p > 10);   // Some(12)"},{"id":"rust/sort","title":"Sort","section":"Collections","sheet":"rust","note":"","tags":"order sort_by_key reverse float max min","task":"sort","lang":"rust","code":"numbers.sort();\nnumbers.sort_by(|a, b| b.cmp(a));             // high to low\nfloats.sort_by(|a, b| a.total_cmp(b));\n\n«users».sort_by_key(|u| u.«age»);\n«users».sort_by(|a, b| a.name.cmp(&b.name));\n\nlet oldest = «users».iter().max_by_key(|u| u.«age»);"},{"id":"rust/sets","title":"Sets","section":"Collections","sheet":"rust","note":"","tags":"hashset unique union intersection btree","lang":"rust","code":"use std::collections::HashSet;\n\nlet a: HashSet\u003ci32> = [1, 2, 3].into();\nlet b: HashSet\u003ci32> = [3, 4].into();\n\nlet both: Vec\u003c_> = a.intersection(&b).collect();\nlet all: HashSet\u003c_> = a.union(&b).copied().collect();\nprintln!(\"{} {both:?} {}\", a.contains(&2), all.len());"},{"id":"rust/if-and-else","title":"If and else","section":"Control flow","sheet":"rust","note":"`if` gives back a value, so you can assign it.","tags":"condition ternary branch let","task":"if","lang":"rust","code":"if «age» >= 18 {\n    println!(\"Adult\");\n} else if «age» >= 13 {\n    println!(\"Teen\");\n} else {\n    println!(\"Child\");\n}\n\nlet label = if «age» >= 18 { \"Adult\" } else { \"Minor\" };"},{"id":"rust/loop-over-items","title":"Loop over items","section":"Control flow","sheet":"rust","note":"","tags":"for while loop range enumerate break continue iterate","task":"loop","lang":"rust","code":"for item in &«items» {\n    println!(\"{item}\");\n}\n\nfor (i, item) in «items».iter().enumerate() {\n    println!(\"{i}: {item}\");\n}\n\nfor n in 0..10 { }         // 0 to 9\nfor n in (0..=10).rev() { }  // 10 down to 0\n\nlet answer = loop {\n    tries += 1;\n    if tries == 3 { break tries * 2; }\n};"},{"id":"rust/match-a-value","title":"Match a value","section":"Control flow","sheet":"rust","note":"The compiler checks that every case is covered.","tags":"switch case pattern guard range","task":"match","lang":"rust","code":"let text = match «status» {\n    200 | 201 => \"OK\",\n    400..=499 => \"Client error\",\n    n if n >= 500 => \"Server error\",\n    _ => \"Unknown\",\n};"},{"id":"rust/unpack-one-case","title":"Unpack one case","section":"Control flow","sheet":"rust","note":"","tags":"if let else option guard early return","lang":"rust","code":"if let Some(user) = «find_user»(1) {\n    println!(\"{}\", user.name);\n}\n\nlet Some(user) = «find_user»(1) else {\n    return;\n};\n\nwhile let Some(task) = queue.pop() {\n    println!(\"{task}\");\n}"},{"id":"rust/write-a-function","title":"Write a function","section":"Functions","sheet":"rust","note":"The last expression, without a semicolon, is the return value.","tags":"fn return parameters arguments","task":"function","lang":"rust","code":"fn «greet»(name: &str, title: Option\u003c&str>) -> String {\n    match title {\n        Some(title) => format!(\"{title} {name}\"),\n        None => name.to_string(),\n    }\n}\n\n«greet»(\"Ada\", None);\n«greet»(\"Ada\", Some(\"Dr\"));"},{"id":"rust/closures","title":"Closures","section":"Functions","sheet":"rust","note":"","tags":"lambda anonymous callback move fn capture","lang":"rust","code":"let tax = 0.06;\nlet with_tax = |n: f64| n * (1.0 + tax);\nprintln!(\"{}\", with_tax(100.0));\n\nfn «apply»(n: i32, f: impl Fn(i32) -> i32) -> i32 {\n    f(n)\n}\n«apply»(2, |n| n * 10);\n\nlet name = String::from(\"Ada\");\nlet hello = move || println!(\"Hi {name}\");   // takes `name`\nhello();"},{"id":"rust/generics","title":"Generics","section":"Functions","sheet":"rust","note":"","tags":"type parameter trait bound where impl","lang":"rust","code":"fn «largest»\u003cT: PartialOrd + Copy>(items: &[T]) -> Option\u003cT> {\n    let mut best = *items.first()?;\n    for &item in items {\n        if item > best { best = item; }\n    }\n    Some(best)\n}\n\nstruct Pair\u003cA, B> {\n    left: A,\n    right: B,\n}"},{"id":"rust/write-a-struct-with-methods","title":"Write a struct with methods","section":"Structs and traits","sheet":"rust","note":"","tags":"class object impl new self associated","task":"class","lang":"rust","code":"#[derive(Debug, Clone, PartialEq)]\nstruct «User» {\n    name: String,\n    age: u32,\n}\n\nimpl «User» {\n    fn new(name: &str, age: u32) -> Self {\n        Self { name: name.to_string(), age }\n    }\n\n    fn is_adult(&self) -> bool {\n        self.age >= 18\n    }\n\n    fn birthday(&mut self) {\n        self.age += 1;\n    }\n}\n\nlet user = «User»::new(\"Ada\", 36);\nlet older = «User» { age: 37, ..user.clone() };"},{"id":"rust/enums-that-carry-data","title":"Enums that carry data","section":"Structs and traits","sheet":"rust","note":"","tags":"enumeration variant match sum type","lang":"rust","code":"use std::f64::consts::PI;\n\nenum «Shape» {\n    Circle { radius: f64 },\n    Square(f64),\n    Empty,\n}\n\nfn area(shape: &«Shape») -> f64 {\n    match shape {\n        «Shape»::Circle { radius } => PI * radius * radius,\n        «Shape»::Square(side) => side * side,\n        «Shape»::Empty => 0.0,\n    }\n}"},{"id":"rust/traits","title":"Traits","section":"Structs and traits","sheet":"rust","note":"","tags":"interface implement default method dyn polymorphism","lang":"rust","code":"trait «Describe» {\n    fn name(&self) -> String;\n\n    fn describe(&self) -> String {\n        format!(\"This is {}\", self.name())\n    }\n}\n\nstruct Cat;\n\nimpl «Describe» for Cat {\n    fn name(&self) -> String {\n        \"a cat\".to_string()\n    }\n}\n\nfn show(item: &impl «Describe») {\n    println!(\"{}\", item.describe());\n}\n\nlet pets: Vec\u003cBox\u003cdyn «Describe»>> = vec![Box::new(Cat)];"},{"id":"rust/common-traits-to-implement","title":"Common traits to implement","section":"Structs and traits","sheet":"rust","note":"","tags":"display default from into operator iterator","lang":"rust","code":"use std::fmt;\n\n#[derive(Default)]\nstruct «Money» {\n    cents: i64,\n}\n\nimpl fmt::Display for «Money» {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, \"{}.{:02}\", self.cents / 100, self.cents % 100)\n    }\n}\n\nimpl From\u003ci64> for «Money» {\n    fn from(cents: i64) -> Self {\n        Self { cents }\n    }\n}\n\nlet price: «Money» = 1999.into();\nprintln!(\"{price}\");      // 19.99"},{"id":"rust/organise-code-in-modules","title":"Organise code in modules","section":"Structs and traits","sheet":"rust","note":"","tags":"mod pub use crate file import","lang":"rust","code":"mod «billing» {\n    pub fn total() -> u32 {\n        tax() + 100\n    }\n\n    fn tax() -> u32 { 6 }     // private\n}\n\nuse «billing»::total;\n\n// `mod users;` loads src/users.rs or src/users/mod.rs"},{"id":"rust/handle-a-result","title":"Handle a Result","section":"Errors","sheet":"rust","note":"","tags":"result ok err match unwrap expect question mark","task":"errors","lang":"rust","code":"match «text».parse::\u003ci32>() {\n    Ok(n) => println!(\"Got {n}\"),\n    Err(err) => eprintln!(\"Not a number: {err}\"),\n}\n\nlet n = «text».parse().unwrap_or(0);\n\n// `?` returns the error to the caller\nfn double(text: &str) -> Result\u003ci32, std::num::ParseIntError> {\n    let n: i32 = text.parse()?;\n    Ok(n * 2)\n}"},{"id":"rust/work-with-an-option","title":"Work with an Option","section":"Errors","sheet":"rust","note":"","tags":"some none null default map and_then","lang":"rust","code":"let «nickname»: Option\u003c&str> = None;\n\nlet shown = «nickname».unwrap_or(\"no name\");\nlet size = «nickname».map(|n| n.len());\nlet first = «nickname».and_then(|n| n.chars().next());\nlet result = «nickname».ok_or(\"missing\");   // Option to Result\n\nif «nickname».is_some_and(|n| n.len() > 3) {\n    println!(\"Long\");\n}"},{"id":"rust/define-your-own-error","title":"Define your own error","section":"Errors","sheet":"rust","note":"Needs `cargo add thiserror`.","tags":"custom error enum thiserror from","lang":"rust","code":"use thiserror::Error;\n\n#[derive(Debug, Error)]\nenum «AppError» {\n    #[error(\"no user with id {0}\")]\n    NotFound(u32),\n\n    #[error(\"could not read the file\")]\n    Io(#[from] std::io::Error),\n}\n\nfn load(id: u32) -> Result\u003cString, «AppError»> {\n    if id == 0 {\n        return Err(«AppError»::NotFound(id));\n    }\n    Ok(std::fs::read_to_string(\"user.txt\")?)\n}"},{"id":"rust/use-any-error-in-an-app","title":"Use any error in an app","section":"Errors","sheet":"rust","note":"Needs `cargo add anyhow`.","tags":"anyhow context main bail","lang":"rust","code":"use anyhow::{Context, Result, bail};\n\nfn main() -> Result\u003c()> {\n    let text = std::fs::read_to_string(\"«config.toml»\")\n        .context(\"could not read the config\")?;\n\n    if text.is_empty() {\n        bail!(\"the config is empty\");\n    }\n    Ok(())\n}"},{"id":"rust/read-a-file","title":"Read a file","section":"Files and data","sheet":"rust","note":"","tags":"open load lines bufreader fs","task":"read-file","lang":"rust","code":"use std::fs::{self, File};\nuse std::io::{self, BufRead, BufReader};\n\nfn main() -> io::Result\u003c()> {\n    let text = fs::read_to_string(\"«notes.txt»\")?;\n    println!(\"{text}\");\n\n    let file = File::open(\"«notes.txt»\")?;\n    for line in BufReader::new(file).lines() {\n        println!(\"{}\", line?);\n    }\n    Ok(())\n}"},{"id":"rust/write-a-file","title":"Write a file","section":"Files and data","sheet":"rust","note":"","tags":"save append create openoptions fs","task":"write-file","lang":"rust","code":"use std::fs::{self, OpenOptions};\nuse std::io::{self, Write};\n\nfn main() -> io::Result\u003c()> {\n    fs::create_dir_all(\"out\")?;\n    fs::write(\"out/«notes.txt»\", \"Hello\\n\")?;\n\n    let mut file = OpenOptions::new()\n        .create(true)\n        .append(true)\n        .open(\"out/«notes.txt»\")?;\n    writeln!(file, \"One more line\")?;\n    Ok(())\n}"},{"id":"rust/read-and-write-json","title":"Read and write JSON","section":"Files and data","sheet":"rust","note":"Needs `cargo add serde --features derive` and `cargo add serde_json`.","tags":"serde parse serialize deserialize","task":"json","lang":"rust","code":"use serde::{Deserialize, Serialize};\n\n#[derive(Debug, Serialize, Deserialize)]\nstruct «User» {\n    name: String,\n    #[serde(default)]\n    age: u32,\n}\n\nfn main() -> serde_json::Result\u003c()> {\n    let user: «User» = serde_json::from_str(r#\"{\"name\":\"Ada\"}\"#)?;\n    let text = serde_json::to_string_pretty(&user)?;\n    println!(\"{text}\");\n    Ok(())\n}"},{"id":"rust/work-with-dates","title":"Work with dates","section":"Files and data","sheet":"rust","note":"Needs `cargo add chrono`.","tags":"time datetime chrono format duration now instant","task":"dates","lang":"rust","code":"use chrono::{Duration, NaiveDate, Utc};\n\nlet now = Utc::now();\nprintln!(\"{}\", now.format(\"%Y-%m-%d %H:%M\"));\n\nlet later = now + Duration::days(«7»);\nlet start = NaiveDate::parse_from_str(\"2026-01-01\", \"%Y-%m-%d\");\nif let Ok(start) = start {\n    println!(\"{}\", (now.date_naive() - start).num_days());\n}"},{"id":"rust/read-an-environment-variable","title":"Read an environment variable","section":"Files and data","sheet":"rust","note":"","tags":"env config secret var","task":"env","lang":"rust","code":"use std::env;\n\nlet port = env::var(\"«PORT»\").unwrap_or_else(|_| \"3000\".into());\n\nlet Ok(key) = env::var(\"API_KEY\") else {\n    eprintln!(\"API_KEY is not set\");\n    std::process::exit(1);\n};"},{"id":"rust/query-a-database","title":"Query a database","section":"Files and data","sheet":"rust","note":"Needs `cargo add sqlx --features runtime-tokio,sqlite` and `cargo add tokio --features full`.","tags":"sql sqlite postgres sqlx select insert","task":"database","lang":"rust","code":"use sqlx::{FromRow, SqlitePool};\n\n#[derive(Debug, FromRow)]\nstruct User {\n    id: i64,\n    name: String,\n}\n\n#[tokio::main]\nasync fn main() -> Result\u003c(), sqlx::Error> {\n    let pool = SqlitePool::connect(\"sqlite:«app.db»\").await?;\n\n    sqlx::query(\"INSERT INTO «users» (name) VALUES (?)\")\n        .bind(\"Ada\")\n        .execute(&pool)\n        .await?;\n\n    let users: Vec\u003cUser> =\n        sqlx::query_as(\"SELECT id, name FROM «users» WHERE name = ?\")\n            .bind(\"Ada\")\n            .fetch_all(&pool)\n            .await?;\n    println!(\"{users:?}\");\n    Ok(())\n}"},{"id":"rust/call-an-api","title":"Call an API","section":"Async and threads","sheet":"rust","note":"Needs `reqwest` with the `json` feature, `serde` with `derive`, and `tokio` with `full`.","tags":"http request get post fetch reqwest rest","task":"http-get","lang":"rust","code":"use serde::Deserialize;\n\n#[derive(Debug, Deserialize)]\nstruct User {\n    name: String,\n}\n\n#[tokio::main]\nasync fn main() -> Result\u003c(), reqwest::Error> {\n    let users: Vec\u003cUser> =\n        reqwest::get(\"«https://api.example.com/users»\")\n            .await?\n            .error_for_status()?\n            .json()\n            .await?;\n    println!(\"{users:?}\");\n    Ok(())\n}"},{"id":"rust/build-a-small-web-server","title":"Build a small web server","section":"Async and threads","sheet":"rust","note":"Needs `axum`, `serde` with `derive`, and `tokio` with `full`.","tags":"server axum route api endpoint rest","task":"http-server","lang":"rust","code":"use axum::{Json, Router, extract::Path, routing::get};\nuse serde::Serialize;\n\n#[derive(Serialize)]\nstruct User {\n    id: u32,\n}\n\nasync fn read_user(Path(id): Path\u003cu32>) -> Json\u003cUser> {\n    Json(User { id })\n}\n\n#[tokio::main]\nasync fn main() {\n    let app = Router::new()\n        .route(\"/\", get(|| async { \"Hello\" }))\n        .route(\"/«users»/{id}\", get(read_user));\n\n    let listener = tokio::net::TcpListener::bind(\"127.0.0.1:«3000»\")\n        .await\n        .unwrap();\n    axum::serve(listener, app).await.unwrap();\n}"},{"id":"rust/run-async-tasks-together","title":"Run async tasks together","section":"Async and threads","sheet":"rust","note":"Needs `cargo add tokio --features full`.","tags":"tokio join spawn await concurrent parallel","task":"async","lang":"rust","code":"use std::time::Duration;\nuse tokio::time::sleep;\n\nasync fn «fetch»(n: u32) -> u32 {\n    sleep(Duration::from_secs(1)).await;\n    n * 2\n}\n\n#[tokio::main]\nasync fn main() {\n    let (a, b) = tokio::join!(«fetch»(1), «fetch»(2));\n    println!(\"{a} {b}\");     // after 1 second, not 2\n\n    let job = tokio::spawn(«fetch»(3));\n    println!(\"{}\", job.await.unwrap());\n}"},{"id":"rust/threads-and-shared-data","title":"Threads and shared data","section":"Async and threads","sheet":"rust","note":"","tags":"thread spawn arc mutex channel mpsc parallel","lang":"rust","code":"use std::sync::{Arc, Mutex, mpsc};\nuse std::thread;\n\nlet «total» = Arc::new(Mutex::new(0));\nlet mut handles = Vec::new();\n\nfor n in 1..=4 {\n    let «total» = Arc::clone(&«total»);\n    handles.push(thread::spawn(move || {\n        *«total».lock().unwrap() += n;\n    }));\n}\nfor handle in handles {\n    handle.join().unwrap();\n}\nprintln!(\"{}\", *«total».lock().unwrap());   // 10\n\nlet (tx, rx) = mpsc::channel();\nthread::spawn(move || tx.send(\"done\").unwrap());\nprintln!(\"{}\", rx.recv().unwrap());"},{"id":"rust/start-a-project-with-cargo","title":"Start a project with Cargo","section":"Tools","sheet":"rust","note":"","tags":"cargo new add build run check clippy fmt","task":"new-project","lang":"sh","code":"cargo new «my_app»\ncargo add serde --features derive\ncargo run\ncargo check\ncargo clippy\ncargo fmt\ncargo build --release"},{"id":"rust/write-a-test","title":"Write a test","section":"Tools","sheet":"rust","note":"Run it with `cargo test`.","tags":"unit test assert assert_eq should_panic","task":"test","lang":"rust","code":"pub fn «add»(a: i32, b: i32) -> i32 {\n    a + b\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn it_adds() {\n        assert_eq!(«add»(2, 2), 4);\n    }\n\n    #[test]\n    #[should_panic]\n    fn it_panics() {\n        let empty: Vec\u003ci32> = vec![];\n        let _ = empty[0];\n    }\n}"},{"id":"rust/read-command-line-arguments","title":"Read command-line arguments","section":"Tools","sheet":"rust","note":"Needs `cargo add clap --features derive`.","tags":"clap cli args terminal parser","task":"cli-args","lang":"rust","code":"use clap::Parser;\n\n/// «Resize images»\n#[derive(Parser)]\nstruct Args {\n    path: String,\n\n    #[arg(long, default_value_t = 10)]\n    limit: u32,\n\n    #[arg(short, long)]\n    verbose: bool,\n}\n\nfn main() {\n    let args = Args::parse();\n    println!(\"{} {} {}\", args.path, args.limit, args.verbose);\n}"},{"id":"rust/run-another-program","title":"Run another program","section":"Tools","sheet":"rust","note":"","tags":"command process shell execute output","task":"run-command","lang":"rust","code":"use std::process::Command;\n\nlet output = Command::new(\"«git»\")\n    .arg(\"--version\")\n    .output()\n    .expect(\"could not start the program\");\n\nif output.status.success() {\n    println!(\"{}\", String::from_utf8_lossy(&output.stdout));\n}"}],"id":"rust","order":5,"color":"#DEA584","ink":"#1c1c1e","name":"Rust","version":"Edition 2024","lang":"rust","file":"main.rs","aliases":["rust","rs"]},{"entries":[{"id":"node/print-output","title":"Print output","section":"JavaScript basics","sheet":"node","note":"","tags":"console log hello world error table debug","task":"print","lang":"js","code":"console.log(\"Hello, «World»!\");\nconsole.error(\"This goes to stderr\");\nconsole.table([{ id: 1, name: \"Ada\" }]);\n\nconsole.time(\"work\");\nconsole.timeEnd(\"work\");"},{"id":"node/variables-and-types","title":"Variables and types","section":"JavaScript basics","sheet":"node","note":"Use `const` by default, and `let` only when the value changes.","tags":"let const var string number boolean null undefined convert","task":"variables","lang":"js","code":"const «name» = \"Ada\";\nlet count = 0;\ncount += 1;\n\nconst number = Number(\"42\");\nconst text = String(42);\n\ntypeof «name»;             // \"string\"\nArray.isArray([1, 2]);   // true"},{"id":"node/handle-missing-values","title":"Handle missing values","section":"JavaScript basics","sheet":"node","note":"","tags":"null undefined optional chaining nullish default ?? ?.","lang":"js","code":"const city = user?.address?.city;\nconst limit = options.limit ?? 20;   // only null or undefined\noptions.page ??= 1;\n\nuser.save?.();                       // call it if it exists"},{"id":"node/unpack-and-copy-objects","title":"Unpack and copy objects","section":"JavaScript basics","sheet":"node","note":"","tags":"destructure spread rest clone merge","lang":"js","code":"const { «name», age = 0, ...rest } = user;\nconst [first, , third] = items;\n\nconst updated = { ...user, age: 37 };\nconst joined = [...first10, ...next10];\nconst deepCopy = structuredClone(user);"},{"id":"node/import-and-export","title":"Import and export","section":"JavaScript basics","sheet":"node","note":"Set `\"type\": \"module\"` in package.json to use `import`.","tags":"module esm commonjs require default named","lang":"js","code":"// «math».js\nexport const add = (a, b) => a + b;\nexport default class Calculator {}\n\n// app.js\nimport Calculator, { add } from \"./«math».js\";\nimport * as math from \"./«math».js\";\nimport { readFile } from \"node:fs/promises\";\n\nconst lazy = await import(\"./«math».js\");"},{"id":"node/put-values-in-a-string","title":"Put values in a string","section":"Strings","sheet":"node","note":"","tags":"template literal interpolate backtick currency intl","task":"string-format","lang":"js","code":"const «name» = \"Ada\";\nconst total = 1234.5;\n\n`Hi ${«name»}, you owe ${total.toFixed(2)}`;\nString(7).padStart(3, \"0\");     // \"007\"\n\nnew Intl.NumberFormat(\"en-US\", {\n  style: \"currency\",\n  currency: \"«USD»\",\n}).format(total);               // \"$1,234.50\""},{"id":"node/split-and-join","title":"Split and join","section":"Strings","sheet":"node","note":"","tags":"array csv separator lines","task":"split-join","lang":"js","code":"const parts = \"red,green,blue\".split(\"«,»\");\nconst line = parts.join(\" | \");\n\nconst rows = text.split(/\\r?\\n/);\nconst letters = [...\"héllo\"];"},{"id":"node/change-and-search-text","title":"Change and search text","section":"Strings","sheet":"node","note":"","tags":"replace trim uppercase includes slice substring","lang":"js","code":"text.trim();\ntext.toUpperCase();\ntext.replaceAll(\"old\", \"«new»\");\ntext.includes(\"«needle»\");\ntext.startsWith(\"http\");\ntext.slice(0, 10);\ntext.slice(-3);        // the last three"},{"id":"node/match-a-pattern","title":"Match a pattern","section":"Strings","sheet":"node","note":"","tags":"regex regexp match replace test groups","task":"regex","lang":"js","code":"const m = text.match(/(?\u003cyear>\\d{4})-(?\u003cmonth>\\d{2})/);\nif (m) console.log(m.groups.year, m.groups.month);\n\n/^\\d+$/.test(\"123\");                  // true\nconst tags = text.match(/#\\w+/g) ?? [];\nconst clean = text.replace(/\\s+/g, \" \");"},{"id":"node/add-and-remove-items","title":"Add and remove items","section":"Arrays and objects","sheet":"node","note":"","tags":"list push pop shift unshift splice slice","task":"list","lang":"js","code":"const «items» = [\"a\", \"b\"];\n«items».push(\"c\");\n«items».unshift(\"z\");\n\nconst last = «items».pop();\nconst first = «items».shift();\n«items».splice(1, 1);              // remove one at index 1\n\n«items».at(-1);\n«items».includes(\"a\");\n«items».length;"},{"id":"node/use-keys-and-values","title":"Use keys and values","section":"Arrays and objects","sheet":"node","note":"","tags":"object map dictionary entries keys delete","task":"dictionary","lang":"js","code":"const «user» = { name: \"Ada\", age: 36 };\n«user».email = \"ada@example.com\";\ndelete «user».age;\n\nif (\"name\" in «user») console.log(«user».name);\nfor (const [key, value] of Object.entries(«user»)) {\n  console.log(key, value);\n}\n\nconst seen = new Map([[\"a\", 1]]);\nseen.set(\"b\", 2);\nseen.get(\"a\");\nseen.has(\"z\");"},{"id":"node/map-filter-and-reduce","title":"Map, filter and reduce","section":"Arrays and objects","sheet":"node","note":"","tags":"transform find some every sum group unique flat","task":"map-filter","lang":"js","code":"const «prices» = [5, 12, 30];\n\nconst doubled = «prices».map((p) => p * 2);\nconst cheap = «prices».filter((p) => p \u003c 20);\nconst total = «prices».reduce((sum, p) => sum + p, 0);\n\nconst found = «prices».find((p) => p > 10);\n«prices».some((p) => p > 20);\n«prices».every((p) => p > 0);\n\nconst unique = [...new Set(«prices»)];\nconst byCity = Object.groupBy(users, (u) => u.city);"},{"id":"node/sort","title":"Sort","section":"Arrays and objects","sheet":"node","note":"Plain `sort()` compares as text, so give it a function for numbers.","tags":"order compare tosorted reverse localecompare","task":"sort","lang":"js","code":"numbers.sort((a, b) => a - b);                    // in place\nconst newest = numbers.toSorted((a, b) => b - a);   // a copy\n\n«users».sort((a, b) => a.«age» - b.«age»);\n«users».sort((a, b) => a.name.localeCompare(b.name));"},{"id":"node/if-and-else","title":"If and else","section":"Control flow","sheet":"node","note":"","tags":"condition ternary branch truthy","task":"if","lang":"js","code":"if («age» >= 18) {\n  console.log(\"Adult\");\n} else if («age» >= 13) {\n  console.log(\"Teen\");\n} else {\n  console.log(\"Child\");\n}\n\nconst label = «age» >= 18 ? \"Adult\" : \"Minor\";"},{"id":"node/loop-over-items","title":"Loop over items","section":"Control flow","sheet":"node","note":"","tags":"for of in while foreach entries break iterate","task":"loop","lang":"js","code":"for (const item of «items») {\n  console.log(item);\n}\n\nfor (const [i, item] of «items».entries()) {\n  console.log(i, item);\n}\n\nfor (let i = 0; i \u003c 10; i++) {\n  if (i === 3) continue;\n  if (i === 8) break;\n}"},{"id":"node/match-a-value","title":"Match a value","section":"Control flow","sheet":"node","note":"","tags":"switch case lookup default","task":"match","lang":"js","code":"switch («status») {\n  case 200:\n  case 201:\n    console.log(\"OK\");\n    break;\n  case 404:\n    console.log(\"Not found\");\n    break;\n  default:\n    console.log(\"Unknown\");\n}"},{"id":"node/write-a-function","title":"Write a function","section":"Functions and classes","sheet":"node","note":"","tags":"arrow default rest named parameters return","task":"function","lang":"js","code":"function «greet»(name, { title = \"\" } = {}) {\n  return title ? `${title} ${name}` : name;\n}\n\nconst double = (n) => n * 2;\nconst total = (...nums) => nums.reduce((a, b) => a + b, 0);\n\n«greet»(\"Ada\");\n«greet»(\"Ada\", { title: \"Dr\" });"},{"id":"node/write-a-class","title":"Write a class","section":"Functions and classes","sheet":"node","note":"","tags":"object oop constructor private getter static extends","task":"class","lang":"js","code":"class «User» {\n  #age;\n\n  constructor(name, age = 0) {\n    this.name = name;\n    this.#age = age;\n  }\n\n  get isAdult() {\n    return this.#age >= 18;\n  }\n\n  static guest() {\n    return new «User»(\"Guest\");\n  }\n}\n\nclass Admin extends «User» {\n  constructor(name) {\n    super(name, 30);\n    this.role = \"admin\";\n  }\n}"},{"id":"node/catch-an-error","title":"Catch an error","section":"Functions and classes","sheet":"node","note":"","tags":"exception try finally throw custom cause","task":"errors","lang":"js","code":"class «NotFoundError» extends Error {\n  name = \"«NotFoundError»\";\n}\n\ntry {\n  throw new «NotFoundError»(\"No such user\");\n} catch (err) {\n  if (err instanceof «NotFoundError») {\n    console.error(err.message);\n  } else {\n    throw new Error(\"Lookup failed\", { cause: err });\n  }\n} finally {\n  console.log(\"Always runs\");\n}"},{"id":"node/wait-for-several-things-at-once","title":"Wait for several things at once","section":"Async","sheet":"node","note":"","tags":"promise all allsettled await parallel concurrent race","task":"async","lang":"js","code":"async function «loadUser»(id) {\n  const res = await fetch(`https://api.example.com/users/${id}`);\n  return res.json();\n}\n\nconst [a, b] = await Promise.all([«loadUser»(1), «loadUser»(2)]);\n\nconst results = await Promise.allSettled([«loadUser»(1)]);\nfor (const r of results) {\n  if (r.status === \"fulfilled\") console.log(r.value);\n  else console.error(r.reason);\n}"},{"id":"node/wait-repeat-and-debounce","title":"Wait, repeat and debounce","section":"Async","sheet":"node","note":"","tags":"timer settimeout setinterval sleep delay","lang":"js","code":"import { setTimeout as sleep } from \"node:timers/promises\";\n\nawait sleep(«1000»);\n\nconst timer = setInterval(() => console.log(\"tick\"), «1000»);\nclearInterval(timer);\n\nfunction debounce(fn, ms = 300) {\n  let id;\n  return (...args) => {\n    clearTimeout(id);\n    id = setTimeout(() => fn(...args), ms);\n  };\n}"},{"id":"node/call-an-api","title":"Call an API","section":"Async","sheet":"node","note":"`fetch` does not throw on 404 or 500, so check `res.ok`.","tags":"http request get post fetch json timeout rest","task":"http-get","lang":"js","code":"const res = await fetch(\"«https://api.example.com/users»\", {\n  signal: AbortSignal.timeout(10_000),\n});\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst users = await res.json();\n\nawait fetch(\"«https://api.example.com/users»\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ name: \"Ada\" }),\n});"},{"id":"node/send-and-listen-for-events","title":"Send and listen for events","section":"Async","sheet":"node","note":"","tags":"eventemitter on emit once listener","lang":"js","code":"import { EventEmitter } from \"node:events\";\n\nconst «orders» = new EventEmitter();\n\n«orders».on(\"paid\", (id) => console.log(\"Paid\", id));\n«orders».once(\"paid\", () => console.log(\"The first one\"));\n«orders».emit(\"paid\", 42);"},{"id":"node/read-a-file","title":"Read a file","section":"Files and data","sheet":"node","note":"","tags":"fs readfile load lines stream","task":"read-file","lang":"js","code":"import { open, readFile } from \"node:fs/promises\";\n\nconst text = await readFile(\"«notes.txt»\", \"utf8\");\n\n// line by line, for large files\nconst file = await open(\"«notes.txt»\");\nfor await (const line of file.readLines()) {\n  console.log(line);\n}"},{"id":"node/write-a-file","title":"Write a file","section":"Files and data","sheet":"node","note":"","tags":"fs writefile save append mkdir create","task":"write-file","lang":"js","code":"import { appendFile, mkdir, writeFile } from \"node:fs/promises\";\n\nawait mkdir(\"out\", { recursive: true });\nawait writeFile(\"out/«notes.txt»\", \"Hello\\n\");\nawait appendFile(\"out/«notes.txt»\", \"One more line\\n\");"},{"id":"node/work-with-folders-and-paths","title":"Work with folders and paths","section":"Files and data","sheet":"node","note":"","tags":"path join dirname readdir exists delete rm","lang":"js","code":"import { existsSync } from \"node:fs\";\nimport { readdir, rm, stat } from \"node:fs/promises\";\nimport path from \"node:path\";\n\nconst file = path.join(import.meta.dirname, \"«data»\", \"a.csv\");\npath.extname(file);     // \".csv\"\npath.basename(file);    // \"a.csv\"\n\nif (existsSync(file)) console.log((await stat(file)).size);\n\nconst names = await readdir(\"«data»\", { recursive: true });\nawait rm(\"tmp\", { recursive: true, force: true });"},{"id":"node/read-and-write-json","title":"Read and write JSON","section":"Files and data","sheet":"node","note":"","tags":"parse stringify file","task":"json","lang":"js","code":"import { readFile, writeFile } from \"node:fs/promises\";\n\nconst data = JSON.parse(await readFile(\"«data.json»\", \"utf8\"));\ndata.updated = true;\nawait writeFile(\"«data.json»\", JSON.stringify(data, null, 2));"},{"id":"node/copy-large-files-with-streams","title":"Copy large files with streams","section":"Files and data","sheet":"node","note":"","tags":"stream pipeline gzip compress pipe","lang":"js","code":"import { createReadStream, createWriteStream } from \"node:fs\";\nimport { pipeline } from \"node:stream/promises\";\nimport { createGzip } from \"node:zlib\";\n\nawait pipeline(\n  createReadStream(\"«big.log»\"),\n  createGzip(),\n  createWriteStream(\"«big.log».gz\"),\n);"},{"id":"node/work-with-dates","title":"Work with dates","section":"Files and data","sheet":"node","note":"","tags":"time date format iso timezone intl now","task":"dates","lang":"js","code":"const now = new Date();\nnow.toISOString();\n\nnew Intl.DateTimeFormat(\"en-GB\", {\n  dateStyle: \"medium\",\n  timeStyle: \"short\",\n  timeZone: \"«Asia/Kuala_Lumpur»\",\n}).format(now);\n\nconst later = new Date(now);\nlater.setDate(later.getDate() + 7);\n\nconst start = new Date(\"2026-01-01T00:00:00Z\");\nconst days = Math.floor((now - start) / 86_400_000);"},{"id":"node/read-an-environment-variable","title":"Read an environment variable","section":"Files and data","sheet":"node","note":"Load a file with `node --env-file=.env app.js`.","tags":"process env dotenv config secret","task":"env","lang":"js","code":"const port = Number(process.env.«PORT» ?? 3000);\n\nif (!process.env.API_KEY) {\n  console.error(\"API_KEY is not set\");\n  process.exit(1);\n}"},{"id":"node/query-a-database","title":"Query a database","section":"Files and data","sheet":"node","note":"Needs `npm install pg`. Pass values as `$1`, never inside the string.","tags":"postgres sql pg pool select insert transaction","task":"database","lang":"js","code":"import pg from \"pg\";\n\nconst pool = new pg.Pool({\n  connectionString: process.env.DATABASE_URL,\n});\n\nconst { rows } = await pool.query(\n  \"SELECT id, name FROM «users» WHERE email = $1\",\n  [\"ada@example.com\"],\n);\nconsole.log(rows[0]?.name);\n\nawait pool.query(\"INSERT INTO «users» (name) VALUES ($1)\", [\"Ada\"]);\nawait pool.end();"},{"id":"node/build-an-api-with-express","title":"Build an API with Express","section":"Servers","sheet":"node","note":"Needs `npm install express`.","tags":"server route rest endpoint middleware http","task":"http-server","lang":"js","code":"import express from \"express\";\n\nconst app = express();\napp.use(express.json());\napp.use(express.static(\"public\"));\n\napp.get(\"/«users»/:id\", (req, res) => {\n  res.json({ id: req.params.id, page: req.query.page });\n});\n\napp.post(\"/«users»\", (req, res) => {\n  res.status(201).json(req.body);\n});\n\napp.use((err, req, res, next) => {\n  console.error(err);\n  res.status(500).json({ error: \"Something went wrong\" });\n});\n\napp.listen(3000, () => console.log(\"http://localhost:3000\"));"},{"id":"node/build-a-server-with-no-packages","title":"Build a server with no packages","section":"Servers","sheet":"node","note":"","tags":"http createserver request response native","lang":"js","code":"import { createServer } from \"node:http\";\n\nconst server = createServer((req, res) => {\n  const url = new URL(req.url, \"http://localhost\");\n\n  if (req.method === \"GET\" && url.pathname === \"/«hello»\") {\n    res.writeHead(200, { \"Content-Type\": \"application/json\" });\n    res.end(JSON.stringify({ ok: true }));\n    return;\n  }\n  res.writeHead(404).end(\"Not found\");\n});\n\nserver.listen(3000);"},{"id":"node/handle-a-form","title":"Handle a form","section":"Servers","sheet":"node","note":"","tags":"post body urlencoded validate express","task":"form","lang":"js","code":"app.use(express.urlencoded({ extended: false }));\n\napp.post(\"«/signup»\", (req, res) => {\n  const email = String(req.body?.email ?? \"\").trim();\n\n  if (!email.includes(\"@\")) {\n    return res.status(400).send(\"Enter a valid email\");\n  }\n  res.redirect(303, \"/welcome\");\n});"},{"id":"node/hash-and-check-a-password","title":"Hash and check a password","section":"Servers","sheet":"node","note":"","tags":"crypto scrypt login security salt random uuid","task":"password","lang":"js","code":"import {\n  randomBytes, scryptSync, timingSafeEqual,\n} from \"node:crypto\";\n\nfunction «hashPassword»(password) {\n  const salt = randomBytes(16);\n  const key = scryptSync(password, salt, 64);\n  return `${salt.toString(\"hex\")}:${key.toString(\"hex\")}`;\n}\n\nfunction checkPassword(password, saved) {\n  const [salt, key] = saved\n    .split(\":\")\n    .map((part) => Buffer.from(part, \"hex\"));\n  return timingSafeEqual(scryptSync(password, salt, 64), key);\n}"},{"id":"node/start-a-project-with-npm","title":"Start a project with npm","section":"Tools","sheet":"node","note":"","tags":"npm init install package dependency scripts npx","task":"new-project","lang":"sh","code":"npm init -y\nnpm pkg set type=module\nnpm install «express»\nnpm install --save-dev prettier\nnpm ci\nnpm outdated"},{"id":"node/add-scripts-to-package-json","title":"Add scripts to package.json","section":"Tools","sheet":"node","note":"Run one with `npm run dev`. `--watch` restarts on every save.","tags":"npm run scripts dev start watch nodemon","lang":"json","code":"{\n  \"name\": \"«my-app»\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"node --watch --env-file=.env app.js\",\n    \"start\": \"node app.js\",\n    \"test\": \"node --test\"\n  }\n}"},{"id":"node/write-a-test","title":"Write a test","section":"Tools","sheet":"node","note":"Run it with `node --test`. No packages needed.","tags":"node:test assert mock unit testing","task":"test","lang":"js","code":"import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\ntest(\"«adds two numbers»\", () => {\n  assert.equal(1 + 2, 3);\n  assert.deepEqual([1, 2], [1, 2]);\n});\n\ntest(\"throws on bad input\", async () => {\n  assert.throws(() => JSON.parse(\"{\"), SyntaxError);\n  await assert.rejects(Promise.reject(new Error(\"no\")));\n});"},{"id":"node/read-command-line-arguments","title":"Read command-line arguments","section":"Tools","sheet":"node","note":"","tags":"argv parseargs cli script flags","task":"cli-args","lang":"js","code":"import { parseArgs } from \"node:util\";\n\n// node app.js photo.png --limit=5 -v\nconst { values, positionals } = parseArgs({\n  allowPositionals: true,\n  options: {\n    limit: { type: \"string\", default: \"10\" },\n    verbose: { type: \"boolean\", short: \"v\" },\n  },\n});\n\nconsole.log(positionals[0], Number(values.limit), values.verbose);"},{"id":"node/run-another-program","title":"Run another program","section":"Tools","sheet":"node","note":"","tags":"child_process exec spawn shell command","task":"run-command","lang":"js","code":"import { execFile } from \"node:child_process\";\nimport { promisify } from \"node:util\";\n\nconst run = promisify(execFile);\n\nconst { stdout } = await run(\"«git»\", [\"--version\"]);\nconsole.log(stdout.trim());"}],"id":"node","order":6,"color":"#3C7A38","ink":"#ffffff","name":"Node.js","version":"22+","lang":"js","file":"app.js","aliases":["node","nodejs","node.js","js","javascript"]},{"entries":[{"id":"react/create-a-project","title":"Create a project","section":"Start","sheet":"react","note":"","tags":"vite new setup install scaffold create","task":"new-project","lang":"sh","code":"npm create vite@latest «my-app» -- --template react\ncd «my-app»\nnpm install\nnpm run dev"},{"id":"react/put-react-on-the-page","title":"Put React on the page","section":"Start","sheet":"react","note":"","tags":"createroot render main entry strictmode","lang":"jsx","code":"import { StrictMode } from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App.jsx\";\n\ncreateRoot(document.getElementById(\"«root»\")).render(\n  \u003cStrictMode>\n    \u003cApp />\n  \u003c/StrictMode>,\n);"},{"id":"react/write-a-component","title":"Write a component","section":"Start","sheet":"react","note":"Names start with a capital letter. Data comes in through props.","tags":"function props children default component","task":"function","lang":"jsx","code":"function «Card»({ title, tone = \"plain\", children }) {\n  return (\n    \u003csection className={`card ${tone}`}>\n      \u003ch2>{title}\u003c/h2>\n      {children}\n    \u003c/section>\n  );\n}\n\nexport default function App() {\n  return (\n    \u003c«Card» title=\"Hello\">\n      \u003cp>Anything in here becomes children.\u003c/p>\n    \u003c/«Card»>\n  );\n}"},{"id":"react/jsx-rules","title":"JSX rules","section":"Start","sheet":"react","note":"","tags":"classname style fragment expression htmlfor attribute","lang":"jsx","code":"function «Demo»({ user }) {\n  return (\n    \u003c>\n      \u003cp className=\"note\">Hi {user.name.toUpperCase()}\u003c/p>\n      \u003clabel htmlFor=\"age\">Age\u003c/label>\n      \u003cinput id=\"age\" type=\"number\" />\n      \u003cp style={{ color: \"tomato\", fontSize: 20 }}>Styled\u003c/p>\n      {/* a comment */}\n    \u003c/>\n  );\n}"},{"id":"react/show-something-only-sometimes","title":"Show something only sometimes","section":"Show data","sheet":"react","note":"Watch out for `count && …`. When `count` is 0, it prints 0.","tags":"conditional rendering ternary and hide","task":"if","lang":"jsx","code":"function «Inbox»({ user, count }) {\n  if (!user) return \u003cp>Please log in\u003c/p>;\n\n  return (\n    \u003cdiv>\n      {count > 0 ? \u003cp>{count} new\u003c/p> : \u003cp>All read\u003c/p>}\n      {count > 99 && \u003cp>Time to clean up\u003c/p>}\n    \u003c/div>\n  );\n}"},{"id":"react/show-a-list","title":"Show a list","section":"Show data","sheet":"react","note":"Use an id from your data as the `key`, not the array index.","tags":"map key loop render array items","task":"loop","lang":"jsx","code":"function «UserList»({ users }) {\n  if (users.length === 0) return \u003cp>No users yet\u003c/p>;\n\n  return (\n    \u003cul>\n      {users.map((user) => (\n        \u003cli key={user.id}>{user.name}\u003c/li>\n      ))}\n    \u003c/ul>\n  );\n}"},{"id":"react/filter-and-sort-a-list","title":"Filter and sort a list","section":"Show data","sheet":"react","note":"Work it out while rendering. It does not need its own state.","tags":"search derived filter sort tosorted","task":"map-filter","lang":"jsx","code":"import { useState } from \"react\";\n\nfunction «Search»({ items }) {\n  const [query, setQuery] = useState(\"\");\n\n  const shown = items\n    .filter((item) =>\n      item.name.toLowerCase().includes(query.toLowerCase()))\n    .toSorted((a, b) => a.name.localeCompare(b.name));\n\n  return (\n    \u003c>\n      \u003cinput\n        aria-label=\"Search\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n      />\n      \u003cul>\n        {shown.map((item) => \u003cli key={item.id}>{item.name}\u003c/li>)}\n      \u003c/ul>\n    \u003c/>\n  );\n}"},{"id":"react/show-raw-html","title":"Show raw HTML","section":"Show data","sheet":"react","note":"React escapes text for you. Only use this with HTML you have cleaned.","tags":"dangerouslysetinnerhtml xss escape security","task":"escape-html","lang":"jsx","code":"import DOMPurify from \"dompurify\";\n\nfunction «Article»({ html }) {\n  const clean = DOMPurify.sanitize(html);\n  return \u003cdiv dangerouslySetInnerHTML={{ __html: clean }} />;\n}"},{"id":"react/remember-a-value","title":"Remember a value","section":"State","sheet":"react","note":"Pass a function when the new value depends on the old one.","tags":"usestate counter update hook setstate","task":"variables","lang":"jsx","code":"import { useState } from \"react\";\n\nfunction «Counter»() {\n  const [count, setCount] = useState(0);\n\n  return (\n    \u003cbutton onClick={() => setCount((c) => c + 1)}>\n      Clicked {count} times\n    \u003c/button>\n  );\n}"},{"id":"react/update-an-object-in-state","title":"Update an object in state","section":"State","sheet":"react","note":"Make a new object. React does not notice changes to the old one.","tags":"immutable spread nested usestate","task":"dictionary","lang":"jsx","code":"const [«user», set«User»] = useState({\n  name: \"Ada\",\n  address: { city: \"London\" },\n});\n\nset«User»((u) => ({ ...u, name: \"Grace\" }));\n\nset«User»((u) => ({\n  ...u,\n  address: { ...u.address, city: \"Paris\" },\n}));"},{"id":"react/update-an-array-in-state","title":"Update an array in state","section":"State","sheet":"react","note":"","tags":"immutable add remove change item usestate","task":"list","lang":"jsx","code":"const [«items», setItems] = useState([]);\n\nconst add = (item) => setItems((all) => [...all, item]);\n\nconst remove = (id) =>\n  setItems((all) => all.filter((item) => item.id !== id));\n\nconst toggle = (id) =>\n  setItems((all) =>\n    all.map((item) =>\n      item.id === id ? { ...item, done: !item.done } : item));"},{"id":"react/handle-many-kinds-of-update","title":"Handle many kinds of update","section":"State","sheet":"react","note":"","tags":"usereducer action dispatch redux","lang":"jsx","code":"import { useReducer } from \"react\";\n\nfunction reducer(state, action) {\n  switch (action.type) {\n    case \"added\":\n      return [...state, { id: action.id, name: action.name }];\n    case \"removed\":\n      return state.filter((item) => item.id !== action.id);\n    default:\n      throw new Error(`Unknown action: ${action.type}`);\n  }\n}\n\nfunction «Cart»() {\n  const [items, dispatch] = useReducer(reducer, []);\n\n  const add = () =>\n    dispatch({\n      type: \"added\", id: crypto.randomUUID(), name: \"Tea\",\n    });\n\n  return \u003cbutton onClick={add}>Add ({items.length})\u003c/button>;\n}"},{"id":"react/share-data-with-every-component","title":"Share data with every component","section":"State","sheet":"react","note":"","tags":"context provider usecontext global theme props drilling","lang":"jsx","code":"import { createContext, useContext, useState } from \"react\";\n\nconst «Theme»Context = createContext(null);\n\nexport function «Theme»Provider({ children }) {\n  const [theme, setTheme] = useState(\"light\");\n  return (\n    \u003c«Theme»Context value={{ theme, setTheme }}>\n      {children}\n    \u003c/«Theme»Context>\n  );\n}\n\nexport function use«Theme»() {\n  const value = useContext(«Theme»Context);\n  if (!value) throw new Error(\"«Theme»Provider is missing\");\n  return value;\n}"},{"id":"react/share-state-between-two-components","title":"Share state between two components","section":"State","sheet":"react","note":"Keep the state in their closest shared parent.","tags":"lift state up parent child callback props","lang":"jsx","code":"function «Parent»() {\n  const [email, setEmail] = useState(\"\");\n  return (\n    \u003c>\n      \u003cField value={email} onChange={setEmail} />\n      \u003cPreview text={email} />\n    \u003c/>\n  );\n}\n\nfunction Field({ value, onChange }) {\n  return (\n    \u003cinput\n      aria-label=\"Email\"\n      value={value}\n      onChange={(e) => onChange(e.target.value)}\n    />\n  );\n}"},{"id":"react/handle-events","title":"Handle events","section":"Events and forms","sheet":"react","note":"Pass the function itself. `onClick={save()}` would run it at once.","tags":"onclick onchange onsubmit keyboard preventdefault","lang":"jsx","code":"function «Toolbar»({ onRemove }) {\n  const save = () => console.log(\"Saved\");\n\n  return (\n    \u003cdiv onKeyDown={(e) => e.key === \"Escape\" && onRemove(null)}>\n      \u003cbutton onClick={save}>Save\u003c/button>\n      \u003cbutton onClick={() => onRemove(42)}>Remove\u003c/button>\n    \u003c/div>\n  );\n}"},{"id":"react/build-a-form","title":"Build a form","section":"Events and forms","sheet":"react","note":"State follows every keystroke, so you can check as people type.","tags":"controlled input submit validate onsubmit","task":"form","lang":"jsx","code":"import { useState } from \"react\";\n\nfunction «SignUp»({ onSave }) {\n  const [form, setForm] = useState({ name: \"\", email: \"\" });\n  const change = (e) =>\n    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));\n\n  const submit = (e) => {\n    e.preventDefault();\n    onSave(form);\n  };\n\n  return (\n    \u003cform onSubmit={submit}>\n      \u003clabel>\n        Name\n        \u003cinput name=\"name\" value={form.name} onChange={change} />\n      \u003c/label>\n      \u003clabel>\n        Email\n        \u003cinput name=\"email\" type=\"email\" required\n               value={form.email} onChange={change} />\n      \u003c/label>\n      \u003cbutton>Sign up\u003c/button>\n    \u003c/form>\n  );\n}"},{"id":"react/build-a-form-with-an-action","title":"Build a form with an action","section":"Events and forms","sheet":"react","note":"Handles the waiting state and the result for you.","tags":"useactionstate pending server formdata submit react 19","lang":"jsx","code":"import { useActionState } from \"react\";\n\nasync function save(previous, formData) {\n  const res = await fetch(\"«/api/signup»\", {\n    method: \"POST\",\n    body: formData,\n  });\n  return res.ok ? { ok: true } : { error: \"Could not save\" };\n}\n\nfunction «SignUp»() {\n  const [state, action, pending] = useActionState(save, null);\n\n  return (\n    \u003cform action={action}>\n      \u003cinput name=\"email\" type=\"email\" aria-label=\"Email\" required />\n      \u003cbutton disabled={pending}>\n        {pending ? \"Saving…\" : \"Sign up\"}\n      \u003c/button>\n      {state?.error && \u003cp role=\"alert\">{state.error}\u003c/p>}\n    \u003c/form>\n  );\n}"},{"id":"react/upload-a-file","title":"Upload a file","section":"Events and forms","sheet":"react","note":"","tags":"file input formdata image preview","task":"upload","lang":"jsx","code":"function «PhotoUpload»() {\n  const upload = async (e) => {\n    const file = e.target.files[0];\n    if (!file) return;\n\n    const body = new FormData();\n    body.append(\"«photo»\", file);\n    await fetch(\"/api/upload\", { method: \"POST\", body });\n  };\n\n  return (\n    \u003clabel>\n      Photo\n      \u003cinput type=\"file\" accept=\"image/*\" onChange={upload} />\n    \u003c/label>\n  );\n}"},{"id":"react/load-data","title":"Load data","section":"Effects and refs","sheet":"react","note":"The flag ignores a slow reply that arrives after `id` has changed.","tags":"fetch api useeffect loading error http","task":"http-get","lang":"jsx","code":"import { useEffect, useState } from \"react\";\n\nfunction «Profile»({ id }) {\n  const [user, setUser] = useState(null);\n  const [error, setError] = useState(null);\n\n  useEffect(() => {\n    let ignore = false;\n    setUser(null);\n    setError(null);\n\n    fetch(`«/api/users»/${id}`)\n      .then((res) => {\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        return res.json();\n      })\n      .then((data) => { if (!ignore) setUser(data); })\n      .catch((err) => { if (!ignore) setError(err); });\n\n    return () => { ignore = true; };\n  }, [id]);\n\n  if (error) return \u003cp role=\"alert\">Could not load the user\u003c/p>;\n  if (!user) return \u003cp>Loading…\u003c/p>;\n  return \u003ch1>{user.name}\u003c/h1>;\n}"},{"id":"react/run-code-after-rendering","title":"Run code after rendering","section":"Effects and refs","sheet":"react","note":"Use it to sync with things outside React. Clean up what you start.","tags":"useeffect cleanup dependency listener lifecycle mount","lang":"jsx","code":"useEffect(() => {\n  const onResize = () => setWidth(window.innerWidth);\n  window.addEventListener(\"«resize»\", onResize);\n  return () => window.removeEventListener(\"«resize»\", onResize);\n}, []);              // once, when it appears\n\nuseEffect(() => {\n  document.title = title;\n}, [title]);         // again whenever title changes"},{"id":"react/reach-a-page-element","title":"Reach a page element","section":"Effects and refs","sheet":"react","note":"A ref also holds values that should not cause a redraw.","tags":"useref dom focus scroll timer","lang":"jsx","code":"import { useRef } from \"react\";\n\nfunction «SearchBox»() {\n  const input = useRef(null);\n\n  return (\n    \u003c>\n      \u003cinput ref={input} aria-label=\"Search\" />\n      \u003cbutton onClick={() => input.current.focus()}>\n        Focus the box\n      \u003c/button>\n    \u003c/>\n  );\n}"},{"id":"react/open-a-modal","title":"Open a modal","section":"Effects and refs","sheet":"react","note":"","tags":"dialog popup showmodal useref overlay","task":"modal","lang":"jsx","code":"import { useEffect, useRef } from \"react\";\n\nfunction «Modal»({ open, onClose, children }) {\n  const box = useRef(null);\n\n  useEffect(() => {\n    if (open) box.current.showModal();\n    else box.current.close();\n  }, [open]);\n\n  return (\n    \u003cdialog ref={box} onClose={onClose}>\n      {children}\n      \u003cbutton onClick={onClose}>Close\u003c/button>\n    \u003c/dialog>\n  );\n}"},{"id":"react/write-your-own-hook","title":"Write your own hook","section":"Effects and refs","sheet":"react","note":"A hook is a function whose name starts with `use`.","tags":"custom hook localstorage reuse persist","lang":"jsx","code":"import { useEffect, useState } from \"react\";\n\nfunction use«Stored»(key, initial) {\n  const [value, setValue] = useState(() => {\n    const saved = localStorage.getItem(key);\n    return saved === null ? initial : JSON.parse(saved);\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}\n\nconst [name, setName] = use«Stored»(\"name\", \"Ada\");"},{"id":"react/skip-repeated-work","title":"Skip repeated work","section":"Speed and safety","sheet":"react","note":"Measure first. The React Compiler can do this for you.","tags":"usememo usecallback memo performance rerender cache","lang":"jsx","code":"import { memo, useCallback, useMemo } from \"react\";\n\nconst «Row» = memo(function «Row»({ item, onPick }) {\n  return \u003cli onClick={() => onPick(item.id)}>{item.name}\u003c/li>;\n});\n\nfunction List({ items, onSave }) {\n  const sorted = useMemo(\n    () => items.toSorted((a, b) => a.price - b.price),\n    [items],\n  );\n  const pick = useCallback((id) => onSave(id), [onSave]);\n\n  return sorted.map((item) => (\n    \u003c«Row» key={item.id} item={item} onPick={pick} />\n  ));\n}"},{"id":"react/load-a-component-later","title":"Load a component later","section":"Speed and safety","sheet":"react","note":"","tags":"lazy suspense code splitting dynamic import loading","lang":"jsx","code":"import { lazy, Suspense } from \"react\";\n\nconst «Chart» = lazy(() => import(\"./«Chart».jsx\"));\n\nfunction Dashboard() {\n  return (\n    \u003cSuspense fallback={\u003cp>Loading…\u003c/p>}>\n      \u003c«Chart» />\n    \u003c/Suspense>\n  );\n}"},{"id":"react/keep-typing-smooth","title":"Keep typing smooth","section":"Speed and safety","sheet":"react","note":"The slow list updates after the input, not with it. Wrap that list in `memo` for this to help.","tags":"usetransition usedeferredvalue performance lag input","lang":"jsx","code":"import { useDeferredValue, useState } from \"react\";\n\nfunction «Page»() {\n  const [query, setQuery] = useState(\"\");\n  const slowQuery = useDeferredValue(query);\n\n  return (\n    \u003c>\n      \u003cinput\n        aria-label=\"Filter\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n      />\n      \u003cBigList query={slowQuery} />\n    \u003c/>\n  );\n}"},{"id":"react/catch-a-crash-in-one-part-of-the-page","title":"Catch a crash in one part of the page","section":"Speed and safety","sheet":"react","note":"This still needs a class. It does not catch errors in event handlers.","tags":"error boundary fallback componentdidcatch","task":"errors","lang":"jsx","code":"import { Component } from \"react\";\n\nclass «ErrorBoundary» extends Component {\n  state = { failed: false };\n\n  static getDerivedStateFromError() {\n    return { failed: true };\n  }\n\n  componentDidCatch(error, info) {\n    console.error(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.failed) return \u003cp>Something went wrong.\u003c/p>;\n    return this.props.children;\n  }\n}"},{"id":"react/show-a-result-before-the-server-replies","title":"Show a result before the server replies","section":"Speed and safety","sheet":"react","note":"Goes back to the real value if the request fails.","tags":"useoptimistic instant like react 19 action","lang":"jsx","code":"import { useOptimistic } from \"react\";\n\nfunction «LikeButton»({ likes, sendLike }) {\n  const [shown, addLike] = useOptimistic(\n    likes,\n    (current) => current + 1,\n  );\n\n  const like = async () => {\n    addLike();\n    await sendLike();\n  };\n\n  return (\n    \u003cform action={like}>\n      \u003cbutton>{shown} likes\u003c/button>\n    \u003c/form>\n  );\n}"},{"id":"react/add-pages-with-a-router","title":"Add pages with a router","section":"Pages and tests","sheet":"react","note":"Needs `npm install react-router`.","tags":"react-router route link navigate params url","lang":"jsx","code":"import {\n  BrowserRouter, Link, Route, Routes, useParams,\n} from \"react-router\";\n\nfunction «User»Page() {\n  const { id } = useParams();\n  return \u003ch1>User {id}\u003c/h1>;\n}\n\nexport default function App() {\n  return (\n    \u003cBrowserRouter>\n      \u003cnav>\u003cLink to=\"/users/1\">First user\u003c/Link>\u003c/nav>\n      \u003cRoutes>\n        \u003cRoute path=\"/\" element={\u003ch1>Home\u003c/h1>} />\n        \u003cRoute path=\"/users/:id\" element={\u003c«User»Page />} />\n        \u003cRoute path=\"*\" element={\u003ch1>Not found\u003c/h1>} />\n      \u003c/Routes>\n    \u003c/BrowserRouter>\n  );\n}"},{"id":"react/read-an-environment-variable","title":"Read an environment variable","section":"Pages and tests","sheet":"react","note":"Vite only exposes names that start with `VITE_`. Anyone can read them, so keep secrets out.","tags":"vite env config import.meta","task":"env","lang":"jsx","code":"const apiUrl = import.meta.env.VITE_«API_URL»;\nconst isDev = import.meta.env.DEV;"},{"id":"react/write-a-test","title":"Write a test","section":"Pages and tests","sheet":"react","note":"Needs `vitest`, `jsdom`, `@testing-library/react` and `@testing-library/user-event`.","tags":"vitest testing library render screen click","task":"test","lang":"jsx","code":"// @vitest-environment jsdom\nimport { render, screen } from \"@testing-library/react\";\nimport userEvent from \"@testing-library/user-event\";\nimport { expect, test } from \"vitest\";\nimport «Counter» from \"./«Counter».jsx\";\n\ntest(\"counts clicks\", async () => {\n  render(\u003c«Counter» />);\n  const button = screen.getByRole(\"button\");\n\n  await userEvent.click(button);\n\n  expect(button.textContent).toContain(\"1\");\n});"}],"id":"react","order":7,"color":"#61DAFB","ink":"#1c1c1e","name":"React","version":"19","lang":"jsx","file":"App.jsx","aliases":["react","reactjs","jsx","hooks"]}],"tasks":{"print":"Print output","variables":"Store a value","string-format":"Put values in a string","split-join":"Split and join text","regex":"Match a pattern","list":"Add and remove list items","dictionary":"Use keys and values","map-filter":"Transform and filter a list","sort":"Sort a list","if":"Choose with if and else","loop":"Loop over items","match":"Match a value","function":"Write a function","class":"Write a class","errors":"Handle errors","async":"Do things at the same time","read-file":"Read a file","write-file":"Write a file","json":"Read and write JSON","dates":"Work with dates","env":"Read an environment variable","database":"Query a database","http-get":"Call an API","http-server":"Run a web server","form":"Build or handle a form","upload":"Upload a file","password":"Hash a password","escape-html":"Escape HTML","modal":"Open a modal","center":"Centre something","dark-mode":"Support dark mode","cli-args":"Read command-line arguments","run-command":"Run another program","test":"Write a test","new-project":"Start a project"}}</script>
+<script>
+// A small syntax highlighter. Each language is a list of [class, pattern] rules,
+// tried in order at every position. Patterns must not contain capture groups.
+//   c comment  s string  k keyword  n number  f function  t type or tag  a attribute or variable
+const words = (list) => new RegExp(`(?<![\\w$-])(?:${list.trim().split(/\s+/).join("|")})(?![\\w-])`);
+
+const NUMBER = /\b(?:0x[\da-f_]+|\d[\d_]*(?:\.\d+)?)(?:[a-z]\w*|%)?/i;
+const CALL = /[A-Za-z_]\w*(?=\()/;
+const TYPE = /\b[A-Z]\w*/;
+const QUOTED = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/;
+
+const JS = [
+  ["c", /\/\/.*|\/\*[\s\S]*?\*\//],
+  ["s", /`(?:\\.|[^`\\])*`/],
+  ["s", QUOTED],
+  ["s", /(?<=[(=,:]\s*|^)\/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/[a-z]*/],
+  ["k", words(`as async await break case catch class const continue default delete do else export
+    extends false finally for from function get if import in instanceof let new null of return static
+    super switch this throw true try typeof undefined var void while yield`)],
+  ["n", NUMBER],
+  ["f", CALL],
+  ["t", TYPE],
+];
+
+const RULES = {
+  js: JS,
+  jsx: [
+    ...JS.slice(0, 4),
+    ["t", /(?<=<\/?)[A-Za-z][\w.]*/],
+    ["a", /[A-Za-z][\w-]*(?==["{])/],
+    ...JS.slice(4),
+  ],
+  json: [
+    ["a", /"(?:\\.|[^"\\\n])*"(?=\s*:)/],
+    ["s", QUOTED],
+    ["k", words("true false null")],
+    ["n", NUMBER],
+  ],
+  html: [
+    ["c", /<!--[\s\S]*?-->/],
+    ["js", /(?<=<script>)[\s\S]*?(?=<\/script>)/],
+    ["k", /<!doctype[^>]*>/i],
+    ["t", /(?<=<\/?)[A-Za-z][\w-]*/],
+    ["s", /(?<==)"[^"]*"/],
+    ["a", /[A-Za-z][\w:-]*(?==")/],
+    ["n", /&[#\w]+;/],
+  ],
+  css: [
+    ["c", /\/\*[\s\S]*?\*\//],
+    ["s", QUOTED],
+    ["k", /@[\w-]+|!important/],
+    ["n", /#[\da-f]{3,8}\b(?![^;{}]*\{)/i],
+    ["a", /--[\w-]*|[\w-]+(?=\s*:\s[^{}]*[;,])/],
+    ["f", /[\w-]+(?=\()/],
+    ["t", /::?[\w-]+|[.#][A-Za-z][\w-]*/],
+    ["n", /-?\b\d*\.?\d+(?:[a-z]+|%)?/i],
+  ],
+  php: [
+    ["k", /<\?(?:php|=)|\?>/],
+    ["c", /\/\/.*|#(?!\[).*|\/\*[\s\S]*?\*\//],
+    ["s", QUOTED],
+    ["a", /\$\w*/],
+    ["k", words(`abstract as break case catch class const continue declare default do echo else elseif
+      endforeach enum exit extends false final finally fn for foreach function if implements instanceof
+      interface match namespace new null private protected public readonly return static switch throw
+      trait true try use while yield bool int float string array void`)],
+    ["n", NUMBER],
+    ["f", CALL],
+    ["t", TYPE],
+  ],
+  python: [
+    ["c", /#.*/],
+    ["s", /[rbf]?"""[\s\S]*?"""/],
+    ["s", /[rbf]{0,2}(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/],
+    ["a", /@[\w.]*/],
+    ["k", words(`and as assert async await break case class continue def del elif else except False
+      finally for from global if import in is lambda match None nonlocal not or pass raise return
+      self True try while with yield`)],
+    ["n", NUMBER],
+    ["f", CALL],
+    ["t", TYPE],
+  ],
+  rust: [
+    ["c", /\/\/.*|\/\*[\s\S]*?\*\//],
+    ["s", /r#"[\s\S]*?"#|r?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\\n])'|'«[^»]*»'/],
+    ["a", /#!?\[[^\n]*\]|'[a-z_]\w*/],
+    ["k", words(`as async await break const continue crate dyn else enum extern false fn for if impl in
+      let loop match mod move mut pub ref return self Self static struct super trait true type unsafe
+      use where while bool char str u8 u16 u32 u64 usize i8 i16 i32 i64 isize f32 f64`)],
+    ["n", /\b\d[\d_]*(?:\.\d+)?(?:[iuf]\d+|usize)?/],
+    ["f", /[a-z_]\w*!|[a-z_]\w*(?=\()/],
+    ["t", TYPE],
+  ],
+  sh: [
+    ["c", /#.*/],
+    ["s", QUOTED],
+    ["a", /(?<=\s)--?[A-Za-z][\w-]*/],
+    ["k", /^[\w.]+/],
+  ],
+};
+
+const COMPILED = {};
+function compile(lang) {
+  // Placeholders come first so a rule never matches part of one.
+  const rules = [["", /«[^»]*»/], ...(RULES[lang] ?? [["s", QUOTED], ["n", NUMBER]])];
+  return {
+    names: rules.map(([name]) => name),
+    // The "i" flag is dropped when joining, so rules that need it list both cases.
+    pattern: new RegExp(rules.map(([, re]) =>
+      `(${re.flags.includes("i") ? re.source.replace(/a-f/g, "a-fA-F") : re.source})`).join("|"), "gm"),
+  };
+}
+
+const escapeHtml = (text) =>
+  text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function highlight(code, lang) {
+  const { names, pattern } = (COMPILED[lang] ??= compile(lang));
+  let html = "";
+  let last = 0;
+  for (const m of code.matchAll(pattern)) {
+    if (!m[0]) continue;
+    html += escapeHtml(code.slice(last, m.index));
+    const name = names[m.slice(1).findIndex((group) => group !== undefined)];
+    if (RULES[name]) html += highlight(m[0], name);
+    else html += name ? `<i class="${name}">${escapeHtml(m[0])}</i>` : escapeHtml(m[0]);
+    last = m.index + m[0].length;
+  }
+  return html + escapeHtml(code.slice(last));
+}
+
+const $ = (id) => document.getElementById(id);
+const { sheets, tasks } = JSON.parse($("data").textContent);
+const sheetById = Object.fromEntries(sheets.map((s) => [s.id, s]));
+const entries = sheets.flatMap((s) => s.entries);
+const entryById = Object.fromEntries(entries.map((e) => [e.id, e]));
+const byTask = Object.groupBy
+  ? Object.groupBy(entries.filter((e) => e.task), (e) => e.task)
+  : entries.reduce((all, e) => (e.task && (all[e.task] ??= []).push(e), all), {});
+const taskIds = Object.keys(tasks).filter((id) => byTask[id]?.length > 1);
+
+const NEUTRAL = { color: "#2b2c30", ink: "#ffffff" };
+const PREVIEWS = ["html", "css"];
+const ICON = {
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg>',
+  add: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+};
+
+/* Saved between visits. Storage can be blocked, so the app also works without it. */
+
+const saved = { view: sheets[0].id, task: taskIds[0], pins: [], pads: {}, padLang: "", padOpen: null };
+try {
+  Object.assign(saved, JSON.parse(localStorage.getItem("code-cheatsheet") ?? "{}"));
+} catch {}
+saved.pins = saved.pins.filter((id) => entryById[id]);
+if (!sheetById[saved.padLang]) saved.padLang = sheets[0].id;
+saved.padOpen ??= innerWidth >= 1500;
+
+function save() {
+  try {
+    localStorage.setItem("code-cheatsheet", JSON.stringify(saved));
+  } catch {}
+}
+
+const view = { name: "", query: "", shown: [], selected: -1 };
+const edits = {};   // entry id -> { original name: new name }
+
+/* Snippets */
+
+const nameIn = (id, key) => edits[id]?.[key] ?? key;
+const plainCode = (entry) =>
+  entry.code.replace(/«([^»]*)»/g, (_, key) => nameIn(entry.id, key));
+
+function snippetHtml(entry) {
+  const seen = new Set();
+  return highlight(entry.code, entry.lang).replace(/«([^»]*)»/g, (_, key) => {
+    const first = !seen.has(key);
+    seen.add(key);
+    // `key` comes from highlight(), so it is already escaped.
+    const name = edits[entry.id]
+      ? escapeHtml(nameIn(entry.id, decode(key)))
+      : key;
+    return `<span class="var" contenteditable="plaintext-only" role="textbox" spellcheck="false"
+      aria-label="Change ${key}" tabindex="${first ? 0 : -1}" data-key="${key}">${name}</span>`;
+  });
+}
+
+const decode = (html) => html.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(code));
+const noteHtml = (text) => escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function cardHtml(entry, showSheet) {
+  const sheet = sheetById[entry.sheet];
+  const pinned = saved.pins.includes(entry.id);
+  const others = view.name === "compare" && !view.query ? [] : (byTask[entry.task] ?? [])
+    .filter((e) => e.sheet !== entry.sheet)
+    .map((e) => sheetById[e.sheet].name);
+  const canAdd = entry.lang === sheet.lang;
+
+  return `<article class="card" data-id="${entry.id}" style="--chip:${sheet.color};--on-chip:${sheet.ink}">
+    <header>
+      <h3>${showSheet ? `<span class="chip">${sheet.name}</span>` : ""}<a href="#${entry.id}">${escapeHtml(entry.title)}</a></h3>
+      <button type="button" class="icon pin" data-act="pin" aria-pressed="${pinned}" aria-label="Pin ${escapeHtml(entry.title)}" title="Pin">${ICON.pin}</button>
+      ${canAdd ? `<button type="button" class="icon" data-act="add" aria-label="Add ${escapeHtml(entry.title)} to scratchpad" title="Add to scratchpad">${ICON.add}</button>` : ""}
+      <button type="button" class="copy" data-act="copy" aria-label="Copy ${escapeHtml(entry.title)}">Copy</button>
+    </header>
+    ${entry.note ? `<p class="note">${noteHtml(entry.note)}</p>` : ""}
+    <pre><code>${snippetHtml(entry)}</code></pre>
+    ${others.length ? `<a class="also" href="#compare/${entry.task}">Same task in ${[...new Set(others)].join(", ")}</a>` : ""}
+  </article>`;
+}
+
+/* Search */
+
+const haystacks = entries.map((entry) => ({
+  entry,
+  title: entry.title.toLowerCase(),
+  tags: `${entry.tags} ${tasks[entry.task] ?? ""} ${entry.section}`.toLowerCase(),
+  note: entry.note.toLowerCase(),
+  code: entry.code.replace(/[«»]/g, "").toLowerCase(),
+}));
+const STOP = new Set(["a", "an", "the", "to", "in", "of", "how", "do", "i", "with", "and", "for"]);
+
+function scoreWord(hay, word) {
+  const starts = (text) => text.split(/[^\w$?@.#-]+/).some((w) => w.startsWith(word));
+  if (starts(hay.title)) return 12;
+  if (starts(hay.tags)) return 8;
+  if (word.length > 2 && hay.title.includes(word)) return 6;
+  if (word.length > 2 && hay.tags.includes(word)) return 4;
+  if (hay.note.includes(word)) return 3;
+  if (hay.code.includes(word)) return 2;
+  return 0;
+}
+
+function search(query) {
+  let list = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const named = sheets.filter((s) => list.some((w) => s.aliases.includes(w)));
+  const rest = list.filter((w) => !named.some((s) => s.aliases.includes(w)));
+  if (rest.length) list = rest;
+  else if (named.length) return named.flatMap((s) => s.entries).map((entry) => ({ entry, total: 1 }));
+
+  const useful = list.filter((w) => !STOP.has(w));
+  if (useful.length) list = useful;
+
+  const found = [];
+  let most = 0;
+  for (const hay of haystacks) {
+    if (named.length && !named.some((s) => s.id === hay.entry.sheet)) continue;
+    const points = list.map((word) => scoreWord(hay, word)).filter(Boolean);
+    if (!points.length) continue;
+    most = Math.max(most, points.length);
+    const total = points.reduce((sum, n) => sum + n, 0) - hay.title.length / 100;
+    found.push({ entry: hay.entry, matched: points.length, total });
+  }
+  // Keep the snippets that match the most words, so one odd word does not hide everything.
+  return found
+    .filter((f) => f.matched === most)
+    .sort((a, b) => b.total - a.total);
+}
+
+/* Drawing the page */
+
+function currentGroups() {
+  if (view.query) {
+    const found = search(view.query);
+    const here = sheetById[view.name];
+    const group = (title, list, max) => ({
+      title, best: list[0]?.total ?? 0, entries: list.slice(0, max).map((f) => f.entry),
+    });
+    if (!here) return [group("Results", found, 60)].filter((g) => g.entries.length);
+    const mine = group(here.name, found.filter((f) => f.entry.sheet === here.id), 60);
+    const others = group("Other sheets", found.filter((f) => f.entry.sheet !== here.id), 40);
+    if (new Set(others.entries.map((e) => e.sheet)).size === 1) {
+      others.title = sheetById[others.entries[0].sheet].name;
+    }
+    // The open sheet comes first, unless another sheet has a much better match.
+    const order = others.best >= mine.best * 2 ? [others, mine] : [mine, others];
+    return order.filter((g) => g.entries.length);
+  }
+  if (view.name === "compare") {
+    return [{ title: tasks[saved.task], entries: byTask[saved.task] }];
+  }
+  if (view.name === "pinned") {
+    return saved.pins.length
+      ? [{ title: "Your pins", entries: saved.pins.map((id) => entryById[id]) }]
+      : [];
+  }
+  const sections = new Map();
+  for (const entry of sheetById[view.name].entries) {
+    if (!sections.has(entry.section)) sections.set(entry.section, []);
+    sections.get(entry.section).push(entry);
+  }
+  return [...sections].map(([title, list]) => ({ title, entries: list }));
+}
+
+function emptyHtml() {
+  if (view.query) {
+    return `<div class="empty"><h2>No snippet matches “${escapeHtml(view.query)}”</h2>
+      <p>Try one plain word for the task, such as loop, file or form.</p></div>`;
+  }
+  return `<div class="empty"><h2>Nothing pinned yet</h2>
+    <p>Use the bookmark button on any snippet to keep it here.</p></div>`;
+}
+
+function tipHtml() {
+  if (view.query) {
+    return `<p class="tip" id="keys"><kbd>↑</kbd> <kbd>↓</kbd> choose, <kbd>Enter</kbd> copy,
+      <kbd>Shift</kbd> <kbd>Enter</kbd> add to scratchpad, <kbd>Esc</kbd> clear</p>`;
+  }
+  const color = (sheetById[view.name] ?? sheets[0]).color;
+  return `<p class="tip" id="keys" style="--chip:${color}">Click a <span class="var">marked name</span> to change it
+    everywhere in that snippet, then copy.</p>`;
+}
+
+function render({ keepScroll = false } = {}) {
+  const sheet = sheetById[view.name];
+  const { color, ink } = sheet ?? NEUTRAL;
+  const root = document.documentElement;
+  root.style.setProperty("--lang", color);
+  root.style.setProperty("--on-lang", ink);
+  root.classList.toggle("dark-ink", ink !== "#ffffff");
+
+  const groups = currentGroups();
+  view.shown = groups.flatMap((g) => g.entries);
+  view.selected = view.query && view.shown.length ? 0 : -1;
+
+  const count = (n) => `${n} snippet${n === 1 ? "" : "s"}`;
+  $("title").textContent = sheet?.name ?? (view.name === "compare" ? "Compare" : "Pinned");
+  $("meta").textContent = view.query
+    ? `${count(view.shown.length)} found`
+    : sheet ? `${sheet.version}, ${count(sheet.entries.length)}`
+    : view.name === "compare" ? "One task, every language" : count(saved.pins.length);
+  document.title = `${$("title").textContent} - Code cheatsheet`;
+
+  const tab = (id, label) =>
+    `<a href="#${id}"${view.name === id ? ' aria-current="page"' : ""}>${label}</a>`;
+  $("tabs").innerHTML = sheets.map((s) => tab(s.id, s.name)).join("") +
+    `<span class="gap"></span>${tab("compare", "Compare")}${tab("pinned", "Pinned")}`;
+  const active = $("tabs").querySelector("[aria-current]");
+  $("tabs").scrollLeft = active.offsetLeft - ($("tabs").clientWidth - active.offsetWidth) / 2;
+
+  const comparing = view.name === "compare" && !view.query;
+  const links = comparing
+    ? taskIds.map((id) => ({ key: id, label: tasks[id], n: byTask[id].length }))
+    : groups.map((g, i) => ({
+        key: String(i),
+        label: g.title,
+        n: g.entries.length,
+      }));
+  $("toc").innerHTML = links.map((l) =>
+    `<a href="${comparing ? `#compare/${l.key}` : `#${view.name}`}" data-key="${l.key}"
+      ${comparing && l.key === saved.task ? 'aria-current="true"' : ""}><span>${escapeHtml(l.label)}</span><span>${l.n}</span></a>`).join("");
+  $("jump").innerHTML = links.map((l) =>
+    `<option value="${l.key}"${comparing && l.key === saved.task ? " selected" : ""}>${escapeHtml(l.label)}</option>`).join("");
+  $("jump").hidden = links.length < 2;
+  if (comparing) $("toc").querySelector("[aria-current]").scrollIntoView({ block: "nearest" });
+
+  const showSheet = !sheet || Boolean(view.query);
+  const top = $("main").scrollTop;
+  $("main").innerHTML = view.shown.length
+    ? tipHtml() + groups.map((g) => `<section class="group"><h2>${escapeHtml(g.title)}</h2>
+        <div class="cards">${g.entries.map((e) => cardHtml(e, showSheet)).join("")}</div></section>`).join("")
+    : emptyHtml();
+  $("main").scrollTop = keepScroll ? top : 0;
+  markSelected();
+  markSection();
+}
+
+const cardFor = (id) => $("main").querySelector(`[data-id="${CSS.escape(id)}"]`);
+
+function markSelected(scroll) {
+  $("main").querySelector(".sel")?.classList.remove("sel");
+  const entry = view.shown[view.selected];
+  if (!entry) return;
+  const card = cardFor(entry.id);
+  card.classList.add("sel");
+  if (scroll) card.scrollIntoView({ block: "nearest" });
+}
+
+function markSection() {
+  if (view.name === "compare" && !view.query) return;
+  const main = $("main");
+  const groups = [...main.querySelectorAll(".group")];
+  const edge = main.getBoundingClientRect().top + 80;
+  let now = groups.findLastIndex((g) => g.getBoundingClientRect().top <= edge);
+  if (main.scrollTop > 0 && main.scrollTop + main.clientHeight >= main.scrollHeight - 2) now = groups.length - 1;
+  now = Math.max(now, 0);
+  [...$("toc").children].forEach((a, i) =>
+    i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  $("jump").selectedIndex = now;
+}
+
+function goToSection(key) {
+  $("main").querySelectorAll(".group")[key]?.scrollIntoView({ block: "start" });
+}
+
+/* The address holds the view: #php, #php/read-a-file, #compare/json, #pinned */
+
+function route() {
+  const [name, rest] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const known = sheetById[name] || name === "compare" || name === "pinned";
+  view.name = known ? name : (sheetById[saved.view] ? saved.view : sheets[0].id);
+  if (name === "compare" && taskIds.includes(rest)) saved.task = rest;
+  if (!taskIds.includes(saved.task)) saved.task = taskIds[0];
+  if (sheetById[view.name]) saved.view = view.name;
+  save();
+
+  view.query = "";
+  $("q").value = "";
+  render();
+
+  const card = sheetById[name] && rest && cardFor(`${name}/${rest}`);
+  if (card) {
+    card.scrollIntoView({ block: "center" });
+    card.classList.add("flash");
+    setTimeout(() => card.classList.remove("flash"), 1600);
+  }
+}
+
+/* Actions */
+
+let toastTimer;
+function toast(text, undo) {
+  const box = $("toast");
+  clearTimeout(toastTimer);
+  box.textContent = text;
+  if (undo) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Undo";
+    button.onclick = () => { undo(); box.textContent = ""; };
+    box.append(button);
+  }
+  toastTimer = setTimeout(() => { box.textContent = ""; }, undo ? 7000 : 2200);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    const before = document.activeElement;
+    area.value = text;
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    before?.focus?.();
+    return ok;
+  }
+}
+
+async function copyEntry(entry) {
+  const ok = await copyText(plainCode(entry));
+  toast(ok ? `Copied: ${entry.title}` : "Your browser blocked copying. Select the code and press Ctrl+C.");
+}
+
+function addEntry(entry) {
+  const sheet = sheetById[entry.sheet];
+  if (entry.lang !== sheet.lang) {
+    toast("This one is not for a code file, so copy it instead");
+    return;
+  }
+  showPad(sheet.id);
+  insertInPad(plainCode(entry));
+  if (!saved.padOpen && innerWidth > 960) {
+    setPadOpen(true);
+    cardFor(entry.id)?.scrollIntoView({ block: "nearest" });
+  }
+  toast(`Added to the ${sheet.name} scratchpad`);
+}
+
+function togglePin(entry) {
+  const at = saved.pins.indexOf(entry.id);
+  if (at < 0) saved.pins.push(entry.id);
+  else saved.pins.splice(at, 1);
+  save();
+  if (view.name === "pinned" && !view.query) {
+    render({ keepScroll: true });
+    if (at >= 0) {
+      toast("Unpinned", () => {
+        saved.pins.splice(at, 0, entry.id);
+        save();
+        render({ keepScroll: true });
+      });
+    }
+    return;
+  }
+  cardFor(entry.id)?.querySelector(".pin").setAttribute("aria-pressed", String(at < 0));
+  toast(at < 0 ? "Pinned" : "Unpinned");
+}
+
+const ACTIONS = { copy: copyEntry, add: addEntry, pin: togglePin };
+
+/* Scratchpad: one text per sheet */
+
+const padText = $("padText");
+const padCursor = {};   // sheet id -> where to insert next
+
+$("padLang").innerHTML = sheets.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+
+function showPad(id) {
+  if (id !== saved.padLang || !padText.dataset.ready) {
+    saved.padLang = id;
+    padText.value = saved.pads[id] ?? "";
+    padText.dataset.ready = "yes";
+  }
+  $("padLang").value = id;
+  padText.placeholder = "Add snippets with the + button, or type here.";
+  drawPad();
+  save();
+}
+
+function drawPad() {
+  $("padView").innerHTML = `${highlight(padText.value, sheetById[saved.padLang].lang)}\n`;
+  const previews = PREVIEWS.includes(saved.padLang);
+  document.querySelector(".preview").hidden = !previews;
+  if (previews) schedulePreview();
+}
+
+function padChanged() {
+  saved.pads[saved.padLang] = padText.value;
+  save();
+  drawPad();
+}
+
+function setPadOpen(open) {
+  saved.padOpen = open;
+  save();
+  document.body.classList.toggle("pad-open", open);
+  $("padToggle").setAttribute("aria-expanded", String(open));
+  if (open) drawPad();
+}
+
+function insertInPad(code) {
+  const text = padText.value;
+  const at = Math.min(padCursor[saved.padLang] ?? text.length, text.length);
+  const lineStart = text.lastIndexOf("\n", at - 1) + 1;
+  const onLine = text.slice(lineStart, at);
+
+  let block;
+  if (!onLine.trim()) {
+    // On an empty or indented line: keep that indent for every line.
+    block = code.replaceAll("\n", `\n${onLine}`);
+    if (!onLine && lineStart > 0 && text[lineStart - 2] !== "\n") block = `\n${block}`;
+  } else {
+    block = `\n\n${code}`;
+  }
+  if (text[at] !== "\n") block += "\n";
+
+  padText.setRangeText(block, at, at, "end");
+  padCursor[saved.padLang] = padText.selectionStart;
+  padChanged();
+  const editor = document.querySelector(".editor");
+  if (at === text.length) editor.scrollTop = editor.scrollHeight;
+}
+
+let previewTimer;
+function schedulePreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    if (!document.body.classList.contains("pad-open")) return;
+    const html = saved.pads.html ?? "";
+    const css = saved.pads.css ?? "";
+    $("previewNote").textContent = html.trim()
+      ? "Preview of the HTML and CSS scratchpads together"
+      : "Add some HTML to see a preview";
+    const style = `<style>${css.replaceAll("</style", "<\\/style")}</style>`;
+    // Last, so the scratchpad wins over styles already in the page.
+    const page = html.includes("</head>")
+      ? html.replace("</head>", () => `${style}</head>`)
+      : `<!doctype html><meta charset="utf-8">${style}${html}`;
+    $("preview").srcdoc = html.trim() ? page : "";
+  }, 300);
+}
+
+/* Events */
+
+$("main").addEventListener("click", (e) => {
+  const button = e.target.closest("[data-act]");
+  if (!button) return;
+  ACTIONS[button.dataset.act](entryById[button.closest(".card").dataset.id]);
+});
+
+// Select the whole name on focus. A mouse click then places its own cursor,
+// so the click that brought the focus has to select it again.
+let freshName = null;
+$("main").addEventListener("focusin", (e) => {
+  freshName = e.target.dataset.key ? e.target : null;
+  if (freshName) getSelection().selectAllChildren(freshName);
+});
+$("main").addEventListener("click", (e) => {
+  if (freshName && e.target === freshName && getSelection().isCollapsed) {
+    getSelection().selectAllChildren(freshName);
+  }
+  freshName = null;
+});
+
+$("main").addEventListener("input", (e) => {
+  const { key } = e.target.dataset;
+  if (!key) return;
+  const card = e.target.closest(".card");
+  const name = e.target.textContent.replace(/[\r\n]+/g, " ");
+  (edits[card.dataset.id] ??= {})[key] = name;
+  for (const twin of card.querySelectorAll(".var")) {
+    if (twin !== e.target && twin.dataset.key === key) twin.textContent = name;
+  }
+});
+
+function resetName(target) {
+  const card = target.closest(".card");
+  delete edits[card.dataset.id]?.[target.dataset.key];
+  for (const twin of card.querySelectorAll(".var")) {
+    if (twin.dataset.key === target.dataset.key) twin.textContent = target.dataset.key;
+  }
+}
+
+$("main").addEventListener("focusout", (e) => {
+  if (e.target.dataset.key && !e.target.textContent.trim()) resetName(e.target);
+});
+
+$("main").addEventListener("keydown", (e) => {
+  if (!e.target.dataset.key) return;
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const entry = entryById[e.target.closest(".card").dataset.id];
+    e.target.blur();
+    copyEntry(entry);
+  } else if (e.key === "Escape") {
+    resetName(e.target);
+    e.target.blur();
+  }
+});
+
+let scrollFrame;
+$("main").addEventListener("scroll", () => {
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = requestAnimationFrame(markSection);
+});
+
+$("toc").addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link || (view.name === "compare" && !view.query)) return;
+  e.preventDefault();
+  goToSection(link.dataset.key);
+});
+
+$("jump").addEventListener("change", (e) => {
+  if (view.name === "compare" && !view.query) location.hash = `compare/${e.target.value}`;
+  else goToSection(e.target.value);
+});
+
+$("tabs").addEventListener("click", (e) => {
+  // The address does not change when the open tab is clicked, so redraw here.
+  const link = e.target.closest("a");
+  if (link && link.hash === location.hash) route();
+});
+
+$("q").addEventListener("input", (e) => {
+  view.query = e.target.value.trim();
+  render();
+});
+
+$("q").addEventListener("keydown", (e) => {
+  if (e.isComposing) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    view.selected = Math.max(0, Math.min(view.shown.length - 1, view.selected + step));
+    markSelected(true);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const entry = view.shown[view.selected];
+    if (entry) (e.shiftKey ? addEntry : copyEntry)(entry);
+  } else if (e.key === "Escape") {
+    e.preventDefault();
+    if (e.target.value) {
+      e.target.value = "";
+      view.query = "";
+      render();
+    } else {
+      e.target.blur();
+    }
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
+  const slash = e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const ctrlK = e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey);
+  if (!slash && !ctrlK) return;
+  e.preventDefault();
+  $("q").focus();
+  $("q").select();
+});
+
+$("padToggle").addEventListener("click", () => setPadOpen(!saved.padOpen));
+$("padClose").addEventListener("click", () => {
+  setPadOpen(false);
+  $("padToggle").focus();
+});
+$("padLang").addEventListener("change", (e) => showPad(e.target.value));
+$("padCopy").addEventListener("click", async () => {
+  if (!padText.value) return toast("The scratchpad is empty");
+  toast(await copyText(padText.value) ? "Copied the scratchpad" : "Your browser blocked copying");
+});
+$("padSave").addEventListener("click", () => {
+  if (!padText.value) return toast("The scratchpad is empty");
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([padText.value], { type: "text/plain" }));
+  link.href = url;
+  link.download = sheetById[saved.padLang].file;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$("padClear").addEventListener("click", () => {
+  const id = saved.padLang;
+  const old = padText.value;
+  if (!old) return;
+  const put = (text) => {
+    showPad(id);
+    padText.value = text;
+    delete padCursor[id];
+    padChanged();
+  };
+  put("");
+  toast(`Cleared the ${sheetById[id].name} scratchpad`, () => put(old));
+});
+
+padText.addEventListener("input", padChanged);
+for (const type of ["keyup", "click", "input", "blur"]) {
+  padText.addEventListener(type, () => { padCursor[saved.padLang] = padText.selectionStart; });
+}
+padText.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    padText.blur();
+    $("padCopy").focus();
+  } else if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    const indent = ["php", "python", "rust"].includes(sheetById[saved.padLang].lang) ? "    " : "  ";
+    // execCommand keeps the browser's own undo history.
+    if (!document.execCommand("insertText", false, indent)) {
+      padText.setRangeText(indent, padText.selectionStart, padText.selectionEnd, "end");
+      padChanged();
+    }
+  }
+});
+
+addEventListener("hashchange", route);
+showPad(saved.padLang);
+setPadOpen(saved.padOpen);
+route();
+
+</script>
+</body>
+</html>

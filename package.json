@@ -1,0 +1,14 @@
+{
+  "name": "code-cheatsheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Searchable code cheatsheets with editable snippets, in one offline HTML file.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
