@@ -62,7 +62,7 @@ empty($«value»);   // missing, null, 0, "", "0", [], false
 ```
 
 ### Handle null
-<!-- tags: coalesce nullsafe default operator ?? ?-> -->
+<!-- tags: coalesce nullsafe default operator ?? ?-> | task: missing -->
 ```php
 $name = $_GET["«name»"] ?? "Guest";
 
@@ -358,7 +358,7 @@ echo $user->name;
 ```
 
 ### Interfaces and inheritance
-<!-- tags: extends implements abstract polymorphism -->
+<!-- tags: extends implements abstract polymorphism | task: interface -->
 ```php
 interface «Notifier»
 {
@@ -380,7 +380,7 @@ final class EmailNotifier extends BaseNotifier
 ```
 
 ### Enums
-<!-- tags: enumeration cases backed constant -->
+<!-- tags: enumeration cases backed constant | task: enum -->
 ```php
 enum «Status»: string
 {

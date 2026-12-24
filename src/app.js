@@ -10,6 +10,8 @@ const taskIds = Object.keys(tasks).filter((id) => byTask[id]?.length > 1);
 
 const NEUTRAL = { color: "#2b2c30", ink: "#ffffff" };
 const PREVIEWS = ["html", "css"];
+const FOUR = "    ";
+const INDENT = { php: FOUR, python: FOUR, rust: FOUR, java: FOUR, cs: FOUR, go: "\t" };   // others use two spaces
 const ICON = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg>',
   add: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
@@ -60,9 +62,12 @@ const noteHtml = (text) => escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</cod
 function cardHtml(entry, showSheet) {
   const sheet = sheetById[entry.sheet];
   const pinned = saved.pins.includes(entry.id);
-  const others = view.name === "compare" && !view.query ? [] : (byTask[entry.task] ?? [])
+  const others = view.name === "compare" && !view.query ? [] : [...new Set((byTask[entry.task] ?? [])
     .filter((e) => e.sheet !== entry.sheet)
-    .map((e) => sheetById[e.sheet].name);
+    .map((e) => sheetById[e.sheet].name))];
+  const names = others.length > 4
+    ? `${others.slice(0, 3).join(", ")} and ${others.length - 3} more`
+    : others.join(", ");
   const canAdd = entry.lang === sheet.lang;
 
   return `<article class="card" data-id="${entry.id}" style="--chip:${sheet.color};--on-chip:${sheet.ink}">
@@ -74,7 +79,7 @@ function cardHtml(entry, showSheet) {
     </header>
     ${entry.note ? `<p class="note">${noteHtml(entry.note)}</p>` : ""}
     <pre><code>${snippetHtml(entry)}</code></pre>
-    ${others.length ? `<a class="also" href="#compare/${entry.task}">Same task in ${[...new Set(others)].join(", ")}</a>` : ""}
+    ${others.length ? `<a class="also" href="#compare/${entry.task}">Same task in ${names}</a>` : ""}
   </article>`;
 }
 
@@ -90,9 +95,13 @@ const haystacks = entries.map((entry) => ({
 const STOP = new Set(["a", "an", "the", "to", "in", "of", "how", "do", "i", "with", "and", "for"]);
 
 function scoreWord(hay, word) {
-  const starts = (text) => text.split(/[^\w$?@.#-]+/).some((w) => w.startsWith(word));
-  if (starts(hay.title)) return 12;
-  if (starts(hay.tags)) return 8;
+  // A whole word counts a little more than the start of one, so "div" is not "divide".
+  const starts = (text) => {
+    const found = text.split(/[^\w$?@.#-]+/).filter((w) => w.startsWith(word));
+    return found.includes(word) ? 1 : found.length ? 0.5 : 0;
+  };
+  if (starts(hay.title)) return 11.5 + starts(hay.title);
+  if (starts(hay.tags)) return 7.5 + starts(hay.tags);
   if (word.length > 2 && hay.title.includes(word)) return 6;
   if (word.length > 2 && hay.tags.includes(word)) return 4;
   if (hay.note.includes(word)) return 3;
@@ -105,7 +114,14 @@ function search(query) {
   const named = sheets.filter((s) => list.some((w) => s.aliases.includes(w)));
   const rest = list.filter((w) => !named.some((s) => s.aliases.includes(w)));
   if (rest.length) list = rest;
-  else if (named.length) return named.flatMap((s) => s.entries).map((entry) => ({ entry, total: 1 }));
+  else if (named.length) {
+    // "python sql" names two sheets, but mostly asks for SQL in Python. Fall back to both sheets.
+    const about = named.length < 2 ? [] : haystacks.filter((hay) =>
+      named.some((s) => s.id === hay.entry.sheet) &&
+      list.every((w) => sheetById[hay.entry.sheet].aliases.includes(w) || scoreWord(hay, w) >= 4));
+    const found = about.length ? about.map((hay) => hay.entry) : named.flatMap((s) => s.entries);
+    return found.map((entry) => ({ entry, total: 1 }));
+  }
 
   const useful = list.filter((w) => !STOP.has(w));
   if (useful.length) list = useful;
@@ -607,7 +623,7 @@ padText.addEventListener("keydown", (e) => {
     $("padCopy").focus();
   } else if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey) {
     e.preventDefault();
-    const indent = ["php", "python", "rust"].includes(sheetById[saved.padLang].lang) ? "    " : "  ";
+    const indent = INDENT[sheetById[saved.padLang].lang] ?? "  ";
     // execCommand keeps the browser's own undo history.
     if (!document.execCommand("insertText", false, indent)) {
       padText.setRangeText(indent, padText.selectionStart, padText.selectionEnd, "end");

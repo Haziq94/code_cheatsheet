@@ -1,11 +1,13 @@
 // A small syntax highlighter. Each language is a list of [class, pattern] rules,
 // tried in order at every position. Patterns must not contain capture groups.
 //   c comment  s string  k keyword  n number  f function  t type or tag  a attribute or variable
-const words = (list) => new RegExp(`(?<![\\w$-])(?:${list.trim().split(/\s+/).join("|")})(?![\\w-])`);
+const words = (list) => new RegExp(`(?<![\\w$»-])(?:${list.trim().split(/\s+/).join("|")})(?![\\w«-])`);
 
 const NUMBER = /\b(?:0x[\da-f_]+|\d[\d_]*(?:\.\d+)?)(?:[a-z]\w*|%)?/i;
 const CALL = /[A-Za-z_]\w*(?=\()/;
 const TYPE = /\b[A-Z]\w*/;
+const DECIMAL = /\b(?:0x[\da-fA-F_]+|\d[\d_]*(?:\.\d+)?)\w*/;   // with endings such as 10L and 9.99m
+const SLASHES = /\/\/.*|\/\*[\s\S]*?\*\//;
 const QUOTED = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/;
 
 const JS = [
@@ -21,15 +23,30 @@ const JS = [
   ["t", TYPE],
 ];
 
+// TypeScript adds its own keywords to the JavaScript rules.
+const TS = JS.toSpliced(4, 0, ["k", words(`abstract any asserts bigint boolean declare enum implements
+  infer interface is keyof namespace never number object override private protected public readonly
+  satisfies string symbol type unique unknown`)]);
+
+const withTags = (rules) => rules.toSpliced(4, 0,
+  ["t", /(?<=<\/?)[A-Za-z][\w.]*/],
+  ["a", /[A-Za-z][\w-]*(?==["{])/]);
+
+const SQL_WORDS = `ADD ALL ALTER ANALYZE AND AS ASC BEGIN BETWEEN BY CASCADE CASE CHECK COLUMN COMMIT CONFLICT
+  CONSTRAINT CREATE CROSS CURRENT CURRENT_DATE DATABASE DEFAULT DELETE DESC DISTINCT DO DROP ELSE END EXCEPT
+  EXISTS EXPLAIN FALSE FILTER FIRST FOR FOREIGN FROM FULL FUNCTION GENERATED ALWAYS GRANT GROUP HAVING IDENTITY
+  IF ILIKE IN INDEX INNER INSERT INTERSECT INTERVAL INTO IS JOIN KEY LANGUAGE LAST LEFT LIKE LIMIT LOGIN
+  MATERIALIZED NOT NOTHING NULL NULLS OFFSET ON OR ORDER OUTER OVER PARTITION PRECEDING PRIMARY RECURSIVE
+  REFERENCES REFRESH RENAME RETURN RETURNING RETURNS REVOKE RIGHT ROLE ROLLBACK ROW ROWS SCHEMA SELECT SET
+  STABLE TABLE TABLES THEN TO TRUE TRUNCATE TYPE UNION UNIQUE UPDATE USAGE USING VALUES VIEW WHEN WHERE WITH`;
+
 const RULES = {
   js: JS,
-  jsx: [
-    ...JS.slice(0, 4),
-    ["t", /(?<=<\/?)[A-Za-z][\w.]*/],
-    ["a", /[A-Za-z][\w-]*(?==["{])/],
-    ...JS.slice(4),
-  ],
+  jsx: withTags(JS),
+  ts: TS,
+  tsx: withTags(TS),
   json: [
+    ["c", /\/\/.*/],
     ["a", /"(?:\\.|[^"\\\n])*"(?=\s*:)/],
     ["s", QUOTED],
     ["k", words("true false null")],
@@ -89,6 +106,63 @@ const RULES = {
     ["n", /\b\d[\d_]*(?:\.\d+)?(?:[iuf]\d+|usize)?/],
     ["f", /[a-z_]\w*!|[a-z_]\w*(?=\()/],
     ["t", TYPE],
+  ],
+  go: [
+    ["c", SLASHES],
+    ["s", /`[^`]*`/],
+    ["s", QUOTED],
+    ["k", words(`break case chan const continue default defer else fallthrough false for func go goto if
+      import interface iota map nil package range return select struct switch true type var any bool byte
+      error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64`)],
+    ["n", DECIMAL],
+    ["f", CALL],
+    ["t", TYPE],
+  ],
+  java: [
+    ["c", SLASHES],
+    ["s", /"""[\s\S]*?"""/],
+    ["s", QUOTED],
+    ["a", /@[A-Za-z]\w*/],
+    ["k", words(`abstract assert boolean break byte case catch char class continue default do double else
+      enum extends false final finally float for if implements import instanceof int interface long new
+      null package permits private protected public record return sealed short static super switch
+      synchronized this throw throws true try var void volatile when while yield`)],
+    ["n", DECIMAL],
+    ["f", CALL],
+    ["t", TYPE],
+  ],
+  cs: [
+    ["c", SLASHES],
+    ["s", /\$*"""[\s\S]*?"""/],
+    ["s", /\$?@"(?:""|[^"])*"|\$?"(?:\\.|\{[^{}\n]*\}|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/],
+    ["a", /(?<=^\s*|\()\[[A-Z]\w*(?:\([^)\n]*\))?\]/],
+    ["k", words(`abstract and args as async await base bool break byte case catch char class const continue
+      decimal default do double else enum false finally float for foreach get if in init int interface
+      internal is long namespace new not null object or out override params private protected public
+      readonly record ref required return sealed set static string struct switch this throw true try
+      typeof using var virtual void when where while with yield`)],
+    ["n", DECIMAL],
+    ["f", CALL],
+    ["t", TYPE],
+  ],
+  sql: [
+    ["c", /--.*|\/\*[\s\S]*?\*\//],
+    ["s", /'(?:''|[^'])*'/],
+    ["k", words(`${SQL_WORDS} ${SQL_WORDS.toLowerCase()}`)],
+    ["t", words(`bigint boolean date integer jsonb numeric smallint text timestamptz varchar`)],
+    ["n", NUMBER],
+    ["f", CALL],
+  ],
+  bash: [
+    ["s", /(?<=<<'?EOF'?.*\n)[\s\S]*?\n(?=EOF$)/],
+    ["c", /(?<=^|\s)#.*/],
+    ["s", /"(?:\\.|\$\([^()]*\)|[^"\\])*"|'[^']*'/],
+    ["a", /\$(?:\{[^}]*\}|\w+|[@#?$!*])/],
+    ["a", /(?<=\s)--?[A-Za-z][\w-]*/],
+    ["k", words(`break case continue declare do done elif else esac exit export fi for function if in local
+      readonly return select set shift then trap unset until while`)],
+    ["f", /(?<=^\s*|(?:[|;&!]|(?<!\()\()\s*|\b(?:do|then|else|if|while|until)\s+)[A-Za-z_.][\w.\/-]*(?=\s|$|\(\))/],
+    ["n", /(?<![\w.-])\d[\d.]*\b/],
   ],
   sh: [
     ["c", /#.*/],
