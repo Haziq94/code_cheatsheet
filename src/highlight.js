@@ -164,6 +164,53 @@ const RULES = {
     ["f", /(?<=^\s*|(?:[|;&!]|(?<!\()\()\s*|\b(?:do|then|else|if|while|until)\s+)[A-Za-z_.][\w.\/-]*(?=\s|$|\(\))/],
     ["n", /(?<![\w.-])\d[\d.]*\b/],
   ],
+  yaml: [
+    ["c", /(?<=^|\s)#.*/],
+    ["s", QUOTED],
+    ["a", /[\w$.\/-]+(?=:(?:\s|$))/],
+    ["k", words("true false null")],
+    ["k", /(?<=^\s*(?:- )?)- |(?<=\s)[|>]-?$/],
+    ["n", /(?<![\w./-])\d[\d.]*(?![\w./-])/],
+  ],
+  powerfx: [
+    ["c", SLASHES],
+    ["s", /\$?"(?:""|[^"])*"/],
+    ["t", /\b(?:Topic|Global|System|Env)(?=\.)/],
+    ["k", words("true false in exactin ThisRecord")],
+    ["n", NUMBER],
+    ["f", CALL],
+    ["a", /[A-Za-z_]\w*(?=:)/],
+  ],
+  kql: [
+    ["c", SLASHES],
+    ["s", QUOTED],
+    ["k", words(`and asc between by contains count desc distinct extend has in join kind let limit on or order
+      project render sort summarize take top union where`)],
+    ["n", NUMBER],
+    ["f", CALL],
+  ],
+  bicep: [
+    ["c", SLASHES],
+    ["s", QUOTED],
+    ["a", /@\w+/],
+    ["k", words(`array bool existing false for if import in int metadata module null object output param resource
+      string targetScope true type using var`)],
+    ["n", NUMBER],
+    ["f", CALL],
+    ["a", /[A-Za-z_]\w*(?=:)/],
+  ],
+  hcl: [
+    ["c", /#.*/],
+    ["s", QUOTED],
+    ["k", words("data false for locals module null output provider resource terraform true variable")],
+    ["a", /[A-Za-z_]\w*(?=\s*=)/],
+    ["n", NUMBER],
+  ],
+  markdown: [
+    ["k", /^#+ .*|^---$/],
+    ["a", /^\w+(?=: )/],
+    ["n", /^\s*(?:-|\d+\.)(?= )/],
+  ],
   sh: [
     ["c", /#.*/],
     ["s", QUOTED],
