@@ -64,7 +64,7 @@ kbd { padding: 0.05rem 0.4rem; border: 1px solid var(--line); border-radius: 0.2
 }
 #rail > * { margin: 0; padding-inline: 1.25rem; }
 .brand { font-size: 0.9375rem; }
-#title { margin-top: 1.4rem; font-size: 2.6rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+#title { margin-top: 1.4rem; font-size: 2.35rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
 #meta { margin-top: 0.35rem; font-size: 0.875rem; }
 #rail #toc { margin-top: 1.25rem; padding-inline: 0.5rem; }
 #toc a {
@@ -103,10 +103,10 @@ kbd { padding: 0.05rem 0.4rem; border: 1px solid var(--line); border-radius: 0.2
 #padToggle { min-height: 2.75rem; margin-left: auto; font-weight: 600; }
 #padToggle[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-#tabs { display: flex; gap: 0.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+#tabs { display: flex; flex-wrap: wrap; gap: 0 0.2rem; padding: 0 1.25rem; }
 #tabs a {
   flex: none;
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.4rem 0.4rem 0 0;
   color: var(--ink);
   font-size: 0.9375rem;
@@ -115,7 +115,7 @@ kbd { padding: 0.05rem 0.4rem; border: 1px solid var(--line); border-radius: 0.2
 #tabs a:hover { background: var(--code); }
 #tabs a[aria-current] { background: var(--lang); color: var(--on-lang); font-weight: 600; }
 #tabs a:focus-visible { outline-offset: -2px; }
-#tabs .gap { flex: none; width: 1px; margin: 0.6rem 0.5rem; background: var(--line); }
+#tabs .gap { flex: none; width: 1rem; }
 
 /* Snippets */
 
@@ -259,7 +259,14 @@ pre i { font-style: normal; }
     font-size: 1rem;
   }
   .bar { padding: 0.6rem 1rem 0.4rem; }
-  #tabs { padding: 0 0.75rem; }
+  /* One row to swipe. The faded edge shows that there is more. */
+  #tabs {
+    flex-wrap: nowrap;
+    padding: 0 2rem 0 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
   #tabs a { padding-block: 0.6rem; }
   #main { padding: 1rem 1rem 4rem; }
   #pad { position: fixed; inset: 0; z-index: 4; width: auto; border: 0; }

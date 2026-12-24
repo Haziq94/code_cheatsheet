@@ -1,6 +1,7 @@
 {
   "print": "Print output",
   "variables": "Store a value",
+  "missing": "Handle a missing value",
   "string-format": "Put values in a string",
   "split-join": "Split and join text",
   "regex": "Match a pattern",
@@ -13,6 +14,9 @@
   "match": "Match a value",
   "function": "Write a function",
   "class": "Write a class",
+  "interface": "Share behaviour between types",
+  "enum": "Allow only certain values",
+  "generics": "Write code for any type",
   "errors": "Handle errors",
   "async": "Do things at the same time",
   "read-file": "Read a file",

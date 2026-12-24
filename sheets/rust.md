@@ -364,7 +364,7 @@ hello();
 ```
 
 ### Generics
-<!-- tags: type parameter trait bound where impl -->
+<!-- tags: type parameter trait bound where impl | task: generics -->
 ```rust
 fn «largest»<T: PartialOrd + Copy>(items: &[T]) -> Option<T> {
     let mut best = *items.first()?;
@@ -410,7 +410,7 @@ let older = «User» { age: 37, ..user.clone() };
 ```
 
 ### Enums that carry data
-<!-- tags: enumeration variant match sum type -->
+<!-- tags: enumeration variant match sum type | task: enum -->
 ```rust
 use std::f64::consts::PI;
 
@@ -430,7 +430,7 @@ fn area(shape: &«Shape») -> f64 {
 ```
 
 ### Traits
-<!-- tags: interface implement default method dyn polymorphism -->
+<!-- tags: interface implement default method dyn polymorphism | task: interface -->
 ```rust
 trait «Describe» {
     fn name(&self) -> String;
@@ -517,7 +517,7 @@ fn double(text: &str) -> Result<i32, std::num::ParseIntError> {
 ```
 
 ### Work with an Option
-<!-- tags: some none null default map and_then -->
+<!-- tags: some none null default map and_then | task: missing -->
 ```rust
 let «nickname»: Option<&str> = None;
 

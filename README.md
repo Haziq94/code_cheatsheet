@@ -1,6 +1,6 @@
 # Code cheatsheet
 
-Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js and React.
+Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js, React, TypeScript, SQL, Bash, Go, Java and C#.
 Find a snippet, change the names in it, and copy working code.
 
 Open `index.html` in a browser. It is one file, works offline, and needs no install.
@@ -9,7 +9,7 @@ Open `index.html` in a browser. It is one file, works offline, and needs no inst
 
 - **Search** every sheet at once. Press `/`, type a task such as `read file` or `python sort`, and press `Enter` to copy the top result.
 - **Change names before you copy.** Marked words in a snippet are yours to edit. Change one and it changes everywhere in that snippet.
-- **Compare** shows the same task in every language side by side.
+- **Compare** shows the same task in every language that has it, side by side.
 - **Scratchpad** collects snippets into a file you can edit, copy or download. HTML and CSS have a live preview.
 - **Pin** the snippets you use most.
 
@@ -57,4 +57,6 @@ The build stops with the file and line number if something is wrong.
 
 1. Copy a file in `sheets/` and change its header. `color` fills the sidebar, and `ink` is the text colour on top of it (`#ffffff` or a dark colour).
 2. Set `lang` to the name used in the code blocks. For full syntax colours, add rules under that name in `src/highlight.js`. Without them, only strings and numbers are coloured.
-3. Run `npm run build`.
+3. If the language does not indent with two spaces, add it to `INDENT` in `src/app.js`. The scratchpad uses this for the Tab key.
+4. Add the name to the first line of this file and to the description in `src/template.html`.
+5. Run `npm run build`.

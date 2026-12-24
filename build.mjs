@@ -123,7 +123,7 @@ if (process.argv.includes("--serve")) {
 } else {
   try {
     const { sheets, html } = build();
-    for (const s of sheets) console.log(`${s.name.padEnd(10)}${s.entries.length} snippets`);
+    for (const s of sheets) console.log(`${s.name.padEnd(12)}${s.entries.length} snippets`);
     console.log(`index.html ${Math.round(html.length / 1024)} KB`);
   } catch (err) {
     console.error(err.message);

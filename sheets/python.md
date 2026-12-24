@@ -368,7 +368,7 @@ class Point:
 ```
 
 ### Inherit and override
-<!-- tags: extends super abstract abc subclass -->
+<!-- tags: extends super abstract abc subclass | task: interface -->
 ```python
 from abc import ABC, abstractmethod
 
@@ -388,7 +388,7 @@ class Square(«Shape»):
 ```
 
 ### Enums
-<!-- tags: enumeration constant strenum auto -->
+<!-- tags: enumeration constant strenum auto | task: enum -->
 ```python
 from enum import StrEnum
 
