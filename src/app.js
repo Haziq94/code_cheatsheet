@@ -203,6 +203,7 @@ function render({ keepScroll = false } = {}) {
   root.style.setProperty("--lang", color);
   root.style.setProperty("--on-lang", ink);
   root.classList.toggle("dark-ink", ink !== "#ffffff");
+  document.querySelector("meta[name=theme-color]").content = color;
 
   const groups = currentGroups();
   view.shown = groups.flatMap((g) => g.entries);

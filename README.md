@@ -3,7 +3,8 @@
 Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js, React, TypeScript, SQL, Bash, Go, Java and C#.
 Find a snippet, change the names in it, and copy working code.
 
-Open `index.html` in a browser. It is one file, works offline, and needs no install.
+Use it at https://code-cheatsheet.mhaziq-ahamid.workers.dev, where you can also install it as an app that works offline.
+Or open `index.html` in a browser. It is one file, works offline, and needs no install.
 
 ## What it does
 
@@ -52,6 +53,19 @@ $text = file_get_contents("«notes.txt»");
 - `task` is optional. It links the snippet to the same task in other languages. The names are in `src/tasks.json`.
 
 The build stops with the file and line number if something is wrong.
+
+## Publish
+
+The published version is a PWA, served as static files by a Cloudflare Worker (`wrangler.jsonc`). `npm run build` puts it in
+`dist/`: the same page plus `public/`, the tags in `src/pwa.html` and the service worker in `src/sw.js`.
+
+- Every push to `main` runs `.github/workflows/deploy.yml`, which builds and deploys it. This needs the
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+- By hand: `npm install` and `npx wrangler login` once, then `npm run deploy`.
+- To try the installable version first, run `npm run preview` and open http://localhost:4748.
+
+People who have the app get a new version the second time they open it. After changing `public/icon.svg`, run
+`npm run icons`.
 
 ## Add a language
 

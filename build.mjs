@@ -1,7 +1,8 @@
-// Turns sheets/*.md and src/* into one self-contained index.html.
+// Turns sheets/*.md and src/* into one self-contained index.html, and into dist/, the version to publish.
 //   node build.mjs           build once
 //   node build.mjs --serve   rebuild on every page load, at http://localhost:4747
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,6 +106,27 @@ function build() {
   return { html, sheets };
 }
 
+// dist/ holds the same page plus what a browser needs to install it as an app.
+function buildSite(html) {
+  const dist = path.join(root, "dist");
+  rmSync(dist, { recursive: true, force: true });
+  cpSync(path.join(root, "public"), dist, { recursive: true });
+  const page = html.replace("</head>", () => `${read("src", "pwa.html")}</head>`);
+  writeFileSync(path.join(dist, "index.html"), page);
+
+  const files = readdirSync(dist, { recursive: true })
+    .filter((file) => path.extname(file))
+    .map((file) => file.replaceAll("\\", "/"))
+    .sort();
+  const hash = createHash("sha256");
+  for (const file of files) hash.update(file).update(readFileSync(path.join(dist, file)));
+  const worker = read("src", "sw.js")
+    .replace("/*HASH*/", hash.digest("hex").slice(0, 12))
+    // Cloudflare redirects /index.html to /, so the page is saved under /.
+    .replace("/*FILES*/", files.map((file) => JSON.stringify(file === "index.html" ? "/" : `/${file}`)).join(", "));
+  writeFileSync(path.join(dist, "sw.js"), worker);
+}
+
 if (process.argv.includes("--serve")) {
   const port = Number(process.env.PORT ?? 4747);
   createServer((req, res) => {
@@ -123,6 +145,7 @@ if (process.argv.includes("--serve")) {
 } else {
   try {
     const { sheets, html } = build();
+    buildSite(html);
     for (const s of sheets) console.log(`${s.name.padEnd(12)}${s.entries.length} snippets`);
     console.log(`index.html ${Math.round(html.length / 1024)} KB`);
   } catch (err) {
