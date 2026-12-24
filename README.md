@@ -31,7 +31,7 @@ Each sheet is a Markdown file in `sheets/`. After a change, rebuild `index.html`
 npm run build
 ```
 
-Or run `npm run dev` and open http://localhost:5173. It rebuilds on every page load.
+Or run `npm run dev` and open http://localhost:4747. It rebuilds on every page load.
 
 A snippet looks like this:
 
