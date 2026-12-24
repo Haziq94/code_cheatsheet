@@ -1,6 +1,6 @@
 // Turns sheets/*.md and src/* into one self-contained index.html.
 //   node build.mjs           build once
-//   node build.mjs --serve   rebuild on every page load, at http://localhost:5173
+//   node build.mjs --serve   rebuild on every page load, at http://localhost:4747
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -106,7 +106,7 @@ function build() {
 }
 
 if (process.argv.includes("--serve")) {
-  const port = Number(process.env.PORT ?? 5173);
+  const port = Number(process.env.PORT ?? 4747);
   createServer((req, res) => {
     if (new URL(req.url, "http://localhost").pathname !== "/") {
       res.writeHead(404).end();
