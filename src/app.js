@@ -11,7 +11,7 @@ const taskIds = Object.keys(tasks).filter((id) => byTask[id]?.length > 1);
 const NEUTRAL = { color: "#2b2c30", ink: "#ffffff" };
 const PREVIEWS = ["html", "css"];
 const FOUR = "    ";
-const INDENT = { php: FOUR, python: FOUR, rust: FOUR, java: FOUR, cs: FOUR, go: "\t" };   // others use two spaces
+const INDENT = { php: FOUR, python: FOUR, rust: FOUR, java: FOUR, cs: FOUR, powerfx: FOUR, go: "\t" };   // others use two spaces
 const ICON = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg>',
   add: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',

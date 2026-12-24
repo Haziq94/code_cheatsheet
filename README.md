@@ -1,6 +1,7 @@
 # Code cheatsheet
 
-Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js, React, TypeScript, SQL, Bash, Go, Java and C#.
+Searchable cheatsheets for PHP, HTML, CSS, Python, Rust, Node.js, React, TypeScript, SQL, Bash, Go, Java and C#,
+and for AWS, Azure, Google Cloud and Copilot Studio.
 Find a snippet, change the names in it, and copy working code.
 
 Use it at https://code-cheatsheet.mhaziq-ahamid.workers.dev, where you can also install it as an app that works offline.
